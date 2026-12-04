@@ -1,0 +1,39 @@
+challenge-crawler self-test
+result: 30 passed, 0 failed
+
+unit:
+  [PASS] text CAPTCHA OCR accuracy 12/12 correct (threshold 11)
+  [PASS] slider notch localisation 12/12 within 1px, worst=0px
+  [PASS] exponential backoff schedule [0.5, 1.0, 2.0, 4.0, 8.0, 8.0]
+  [PASS] rate limiter enforces spacing gaps=[0.05, 0.05, 0.05, 0.05]
+  [PASS] robots.txt allow/disallow + Crawl-delay {'fetched': True, 'crawl_delay': 0.5}
+  [PASS] URL canonicalisation + dedupe duplicates=1 seen=2
+  [PASS] fingerprint profiles are internally consistent 5 profiles
+  [PASS] fingerprint rotation advances identity fp-01-win-naive -> fp-02-win-stealth -> fp-03-mac-stealth
+  [PASS] solver plugin registry {"js": "playwright-cookie", "js-static": "python-pow", "slider": "geometric-ncc", "text": "local-template-ocr"}
+  [PASS] external solver plugin loads loaded=['DemoEchoSolver']
+  [PASS] third-party captcha hook is defined but inert NullCaptchaService=off, hook raises NotImplementedError
+
+end-to-end:
+  [PASS] E2E crawl finished without errors errors=[]
+  [PASS] E2E crawled every page 10 pages
+  [PASS] E2E extracted all 45 items 45 unique SKUs
+  [PASS] E2E solved all three challenge types {'js': 1, 'text': 1, 'slider': 1}
+  [PASS] E2E protected pages reached ['/', '/page/1', '/page/2', '/page/3', '/page/4', '/page/5', '/page/6', '/protected/js', '/protected/slider', '/protected/text']
+  [PASS] E2E naive browser was detected and blocked first js attempt reason=fingerprint_blocked
+  [PASS] E2E retried JS with a stealth identity 2 JS attempts
+  [PASS] E2E stale token triggered identity rotation text submit_reason=stale_challenge
+  [PASS] E2E rotated fingerprints at least twice rotations=2
+  [PASS] E2E rotation reasons cover both triggers ['fingerprint_blocked', 'stale_challenge']
+  [PASS] E2E respected robots.txt for /admin disallowed=['/admin'] server_admin_hits=0
+  [PASS] E2E honoured Crawl-delay crawl_delay=0.5 median_interval=534.3ms
+  [PASS] E2E obsessively deduped URLs dedupe_skipped=18
+  [PASS] server telemetry caught the automation webdriver=1 blocked=1
+  [PASS] server saw no header/language contradictions ua_vs_ch=0 lang=0
+  [PASS] server saw no identity mixing inside a session 0 sessions
+  [PASS] identity rotation is visible in distinct UAs 3 UAs
+  [PASS] artifacts captured for every solver captcha_text_1796310018_1_6ab6.png, captcha_text_1796310020_1_c44b.png, js_fp-01-win-naive_1796310015_1_54fb.png, js_fp-02-win-stealth_1796310017_1_19af.png, slider_bg_1796310023_1_318e.png, slider_found_1796310023_3_60c5.png, slider_piece_1796310023_2_f1d0.png
+  [PASS] static JS PoW fallback also clears the challenge nonce=59826 elapsed=0.026s
+
+pages=10 items=45 solved={'js': 1, 'text': 1, 'slider': 1} rotations=2
+server signals={"webdriver_true_events": 1, "blocked_automation_events": 1, "admin_requests": 0, "distinct_user_agents": 3, "ua_vs_ch_platform_mismatches": 0, "language_vs_browser_mismatches": 0, "sessions_with_multiple_uas": 0, "min_interval_ms": 7.5, "median_interval_ms": 495.8, "requests_under_200ms": 3}

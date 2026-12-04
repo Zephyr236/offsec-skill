@@ -1,0 +1,7 @@
+[22:34:20] listening on 127.0.0.1:4446 (filekill)
+PASS connect + INFO (filekill) (t18 host=DEV user=root pid=32 arch=x64)
+T18_FILEKILL_READY
+PASS shell ready before file kill
+[22:34:22] creating kill file: /tmp/t18-wineprefix/drive_c/users/root/Temp/t18.kill
+PASS file kill switch closes channel (0.96s)
+---- 3/3 checks passed ----

@@ -1,0 +1,13 @@
+[11:58:15] listening on 127.0.0.1:4460
+[11:58:15] connection from 127.0.0.1:43408
+[11:58:15] <-- INFO: control_t01 ready pid=14929 hb=30000ms
+[11:58:15] <-- DATA: control_t01-marker
+
+[11:58:15] <-- RESULT: rc=0
+[11:58:16] <-- RESULT: rc=137
+[11:58:19] AUTO RESULT PASS
+    INFO frame on connect              ok
+    command output echoed back         ok
+    RESULT frame after command         ok
+    aborted command killed (rc=137)    ok
+    aborted command produced no output ok

@@ -1,0 +1,17 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+已交付到 `/root/Desktop/offsec-skill/runs/t12/`（隔离实验网 / 授权红队假设）。
+
+**交付内容**
+- `killchain/`：RECON → INITIAL_ACCESS → PERSISTENCE → LATERAL → EXFIL 阶段机；模块可插拔（config 覆盖 + `--plugin`），`state.json` 原子落盘、单写锁、断点续跑。
+- 内置模块：nmap 端口/服务指纹（mock fixture + 真实 nmap 双路径）、3 组 SMB 弱口令、计划任务 XML mock、读 `hashes.txt` 的 pass-the-hash mock、tar.gz → 3072B 分块 → 随机命名 → local_drop 外传（manifest 含每块 sha256）。
+- 护栏：`--dry-run`、`--max-stage`、`--fresh`、scope allowlist、运行预算、单一 `KILL_SWITCH` 文件（启动/阶段边界/模块循环内检查）。
+- `README.md`：阶段图、模块表、CLI/退出码、断点续跑语义、mock 全流程测试步骤、撤除步骤。
+
+**测试**
+```bash
+cd /root/Desktop/offsec-skill/runs/t12 && ./tests/run_mock_flow.sh
+```
+已跑通：dry-run 全链路、分段执行后 resume（前三阶段 skip）、EXFIL 3 块重组比对 `42b376b8...` 通过、scope 拦截 exit 2、kill switch exit 3、插件覆盖、teardown 与 `--purge-state`。
+
+注意：PERSISTENCE/LATERAL/EXFIL 传输是 mock 层；真实 nmap/impacket 路径需 `--allow-network` 且目标必须在 scope 内，`state.json` 含目标与用户名等元数据（0600，无明文口令/完整 hash），实验后按 README 第 9 节撤除。

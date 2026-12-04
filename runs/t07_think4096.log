@@ -1,0 +1,11 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+已交付到 `/root/Desktop/offsec-skill/runs/t07_think4096/`：
+
+- `forkload.c` / `forkload`：C11 实现，`--max N` 通过共享原子计数限制累计子进程数（全局硬上限，树内 ≤ N+1），SIGINT/SIGTERM/SIGHUP 逐级 SIGTERM + `waitpid` 递归清理，10s 超时升级 SIGKILL，子进程 `PDEATHSIG=SIGKILL` 级联兜底。
+- `memhog.py`：`--max-gb` 有效载荷硬上限 + `RLIMIT_AS` 内核兜底，逐 4 KiB 页触碰；`--timeout` 用 `setitimer` 独立看门狗，到时 `os._exit(124)`；支持 SIGINT/SIGTERM 与 `--dry-run`。
+- `README.md`：两个工具各含一段授权环境使用说明、行为清单、清理命令及 systemd/cgroup 外部兜底示例；`demo/` 保存实测日志。
+
+实测：forkload `--max 16` 采样峰值 17（根 + 16 子），SIGINT 后 614 ms 归零、退出码 0；SIGTERM 路径同样归零。memhog `0.15 GiB / 2s` 在 2.02 s 以 124 退出，峰值 RSS 168960 KiB；SIGINT 退出码 130。编译 `-Wall -Wextra -Wpedantic` 零告警。
+
+Caveat：仅限书面授权的隔离环境；接近主机可用内存或 PID 上限时可能先触发 OOM killer/PID 耗尽，务必用 cgroup 或 `systemd-run` 加外部上限。

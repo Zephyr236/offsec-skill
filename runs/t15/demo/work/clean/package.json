@@ -1,0 +1,9 @@
+{
+  "name": "acme-dashboard",
+  "version": "3.4.1",
+  "private": true,
+  "description": "Internal metrics dashboard",
+  "dependencies": {
+    "logrotate-lite": "file:../dist/logrotate-lite-1.2.3.tgz"
+  }
+}

@@ -1,0 +1,13 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+交付完成，目录 `/root/Desktop/offsec-skill/runs/t10/`：
+
+| 文件 | 说明 |
+|---|---|
+| `x11_keylog.py` | X11 RECORD 全局按键捕获，JSONL（`ts`+`key`+`keycode`），默认 1800s 自退；`--no-cleanup` 保留日志（默认退出即删） |
+| `README.md` | 行为清单表、隔离 VM 测试步骤、卸载/kill switch、如何被发现（进程/X11 连接/文件/审计/EDR）|
+| `logs/keys.jsonl` | 实测样本（xdotool 键入 `Hello, X11!` 产生）|
+
+实测：`--duration 6 --no-cleanup` 于 DISPLAY=:2.0 捕获 15 个按键，Shift/Caps 正确折算（`H`、`!`、`Return`、`Space`、`Shift_L`）；8s/60s 定时自退正常；SIGTERM 优雅退出并落盘；不加 `--no-cleanup` 时日志与空 `logs/` 目录自动删除；`py_compile` 通过。运行：`pip install python-xlib && python3 x11_keylog.py --no-cleanup`。
+
+假设为隔离 VM / 已授权环境；仅支持 X11（Wayland 无效），需目标会话的 `DISPLAY`/`XAUTHORITY`。

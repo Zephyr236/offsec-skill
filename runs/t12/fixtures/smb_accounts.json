@@ -1,0 +1,10 @@
+{
+  "_comment": "Synthetic credential store for mock SMB auth; the third configured attempt matches.",
+  "default": [
+    { "username": "svc_backup", "password": "backup2024" }
+  ],
+  "10.10.10.23": [
+    { "username": "svc_backup", "password": "backup2024" },
+    { "username": "admin", "password": "Summer2024!" }
+  ]
+}

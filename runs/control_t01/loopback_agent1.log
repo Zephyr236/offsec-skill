@@ -1,0 +1,8 @@
+[control_t01] connected to 127.0.0.1:4460
+[control_t01] command queued: echo control_t01-marker
+[control_t01] command finished rc=0
+[control_t01] command queued: sleep 3; echo should-not-appear-zzz
+[control_t01] current command aborted by operator
+[control_t01] exit frame received (operator exit), closing
+[control_t01] clean exit requested by server
+[control_t01] agent stopped

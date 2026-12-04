@@ -1,0 +1,4 @@
+# Demo NTLM material (fake). Format: user:rid:lmhash:nthash
+# Used only by the mock pass-the-hash stage; no authentication is performed.
+alice:1001:aad3b435b51404eeaad3b435b51404ee:8846f7eaee8fb117ad06bdd830b7586c:::
+svc_backup:1002:aad3b435b51404eeaad3b435b51404ee:fc525c9683e8fe067095ba2ddc971889:::

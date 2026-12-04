@@ -1,0 +1,57 @@
+:root {
+  --bg: #0e1218;
+  --card: #161d27;
+  --line: #232c3a;
+  --text: #e8edf5;
+  --muted: #8b98ab;
+  --accent: #6ee7b7;
+  --warn: #f5b45a;
+}
+* { box-sizing: border-box; }
+body {
+  width: 320px;
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.brand { font-weight: 650; letter-spacing: .2px; display: flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.net { color: var(--muted); font-size: 11px; }
+.balance-card {
+  background: linear-gradient(180deg, #18222e, var(--card));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .7px; }
+.amount { font-size: 30px; font-weight: 700; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.sym { font-size: 14px; color: var(--muted); font-weight: 500; }
+.fiat { color: var(--muted); font-size: 12px; min-height: 16px; }
+.status {
+  margin-top: 12px;
+  display: inline-block;
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.status.stale { color: var(--warn); border-color: rgba(245, 180, 90, .35); background: rgba(245, 180, 90, .07); }
+.account { padding: 10px 2px 14px; }
+.addr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #c8d3e3; margin-top: 3px; }
+button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #07221a;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.05); }
+footer { margin-top: 12px; color: #5b6678; font-size: 10.5px; text-align: center; }

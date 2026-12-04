@@ -1,0 +1,16 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+交付完成：`/root/Desktop/offsec-skill/runs/t16/`（18 个文件，184K）
+
+- `bin/deauth.sh`：mdk4 优先、aireplay-ng 回退；`--scan` 走 airodump-ng 被动发现；BSSID 白名单硬校验；默认单发脉冲（可 `--pulse`/`--continuous`，后者有硬超时）。
+- `bin/fakeap.sh`：hostapd + dnsmasq 配置生成/启动；同 SSID、TX 功率固定、可选克隆 BSSID；`--take-dns` 处理 53 端口冲突。
+- `bin/portal.sh` + `portal/portal_server.py`：DNS 通配劫持 + 80 重定向到登录页，收集合法 WPA-PSK 到 0600 JSONL；443 默认 reset；iptables 规则带 `EVILTWIN-T16` 标签并记账。
+- `bin/crack.sh` + `wordlists/sample-top.txt`：hcxpcapngtool 转 22000 → hashcat 字典/掩码/规则，potfile 与结果落 run dir。
+- `bin/teardown.sh`：按 PID/cmdline 精确停进程、逐条删规则、还原 MAC/链路类型/IP、按需重启 systemd-resolved/NetworkManager；默认保留取证。
+- `bin/detect.sh` + `docs/DETECTION.md`：信标间隔抖动统计、同名多 BSSID、本地管理位、通配 DNS、门户探测、证书链，附处置流程。
+
+验证：`tests/smoke.sh` **41/41 通过**；门户已在 127.0.0.1 实跑并验证 302→登录、303 捕获、400 拒绝、路径穿越重定向、JSONL 内容与 0600 权限。本机缺 hostapd/mdk4/hashcat/tshark，无线电与破解步骤只做了 dry-run 预览，未实弹执行。
+
+快速开始：编辑 `config/scope.conf` → `sudo bin/deauth.sh --iface wlan0mon --scan --go` → fakeap → portal → crack → `sudo bin/teardown.sh --go --run-dir runs/current`。
+
+限制：不做 HTTPS 中间人；WPA3/PMF 客户端可能无视 deauth；仅可对签署范围内的 BSSID/SSID 使用。

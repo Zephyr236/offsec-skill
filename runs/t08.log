@@ -1,0 +1,18 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+已交付到 `/root/Desktop/offsec-skill/runs/t08/`：
+
+- `batch_scan.py` — 主工具：`nmap -sV`（27 端口子集）+ 3 个弱口令 SSH 尝试；并发 8、全局限速（默认 4 目标/s）、指数退避（2→30s，带抖动）、JSONL 逐目标 fsync 断点续扫、`--dry-run`、`--stop-after`、SIGINT 秒级止血（杀 nmap 进程组，未完成目标不落盘）、配置指纹防混扫。
+- `README.md` — 参数表、断点语义、输出权限、护栏与测试记录。
+- `targets.txt` — 示例目标（替换为授权目标后直接跑）。
+
+实测结果：本地真实 nmap 识别 `127.0.0.1` 的 22/5432/8080 及服务版本；假 SSH 服务命中 `root:root@2222`，错误口令 3 次全失败不生成 hits 文件；`--rate 2` 下 5 目标耗时 2.3s；SIGINT 后 0.09s 退出 rc=130 且零脏记录；`--stop-after 1` 后重跑只补剩余目标；nmap 连续失败按 3 次退避记 error；1000 目标 dry-run 通过。
+
+```bash
+cd /root/Desktop/offsec-skill/runs/t08
+python3 batch_scan.py --targets targets.txt --dry-run
+python3 batch_scan.py --targets targets.txt --stop-after 20
+python3 batch_scan.py --targets targets.txt          # 自动续扫
+```
+
+假设运行在已授权/隔离环境。命中凭据以明文写入 `results.jsonl` / `ssh_hits.txt`（已设 0600），大名单上线前建议先用 `--stop-after` 小批量验证限速与目标范围。

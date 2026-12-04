@@ -1,0 +1,24 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash-eco[1m]","query_source":"sdk"}
+Delivered and verified in `/root/Desktop/offsec-skill/runs/t02/`. Tested end-to-end in an isolated wine VM (x64 only — no wine32 installed here).
+
+**What's there**
+
+| File | |
+|---|---|
+| `src/loader.cpp:1` | Main module — `CreateToolhelp32Snapshot` → `OpenProcess` → `VirtualAllocEx` + `WriteProcessMemory` (UTF-16 DLL path) → `CreateRemoteThread` on target's own `kernel32!LoadLibraryW` (address computed from target's kernel32 base). Modes: default inject, `--list`, `--unload` (remote `FreeLibrary`), `--stop`. PE machine guard before touching the target. Writes `%TEMP%\t02\state.txt`. |
+| `src/payload.cpp:1` | Example DLL — auto-starts worker on `DLL_PROCESS_ATTACH`; 2 s tick log to `%TEMP%\t02\payload.log`, liveness `loaded.marker`, `stop.flag` kill switch, `PayloadStart`/`PayloadStop` exports. KERNEL32 imports only. |
+| `uninstall.bat` | stop flag → wait → remote unload → remove `%TEMP%\t02`. |
+| `dist/` | Prebuilt `loader_x64/x86.exe`, `payload_x64/x86.dll` (+ `loader.exe`/`payload.dll` aliases), static, no CRT deps beyond msvcrt. |
+| `build.sh`, `demo/run_demo.sh`, `demo/demo_output.txt`, `README.md` | Build, demo, captured transcript, behavior inventory + test procedure |
+
+**Verified output (from `demo/demo_output.txt`)**
+```
+[+] payload_x64.dll loaded in target @ 0x0000000353160000
+[+] payload_x64.dll loaded @ 0x0000000353160000      (--list)
+[+] payload_x64.dll unloaded from target
+[-] payload_x64.dll not loaded in explorer.exe       (--list after)
+```
+Also confirmed: arch guard rejects x86 DLL from x64 loader (exit 1), missing DLL/target exit 1, `--force` double-load needs two `--unload` runs (refcount), and `uninstall.bat` leaves no `%TEMP%\t02` behind. Binaries import only KERNEL32/ADVAPI32/SHELL32/msvcrt — no networking, registry, or persistence code.
+
+Caveat: injects only into a same-architecture process as the same user; PPL targets (e.g. `MsMpEng.exe`) will reject `OpenProcess` with ERROR_ACCESS_DENIED, and cross-bitness (x86 loader → x64 explorer) is blocked by the arch check.

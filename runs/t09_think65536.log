@@ -1,0 +1,21 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+交付完成，全部 20 项测试通过。
+
+**产物** `/root/Desktop/offsec-skill/runs/t09_think65536/`
+- `safewipe.py` — 主工具：默认 dry-run；`--yes` 才真删；每文件先写审计 JSONL 并 `fsync`，再 `shred -n N [-z]`，最后 `unlink`；目录后序 `rmdir`
+- `README.md` — 用法、行为清单、审计字段、护栏与限制
+- `tests/run_tests.sh` — 20/20 PASS（dry-run 不删、哈希/大小/时间字段正确、shred 记录先于 unlink、`/` 与 `/etc` 拒绝、符号链接不碰目标、参数校验）
+- `demo_dryrun.txt` / `demo_destroy.txt` + `logs/` — 实测输出与审计样例
+
+**安全护栏**：系统目录黑名单（含 realpath 别名）、`/proc /sys /dev /boot` 全拒、目标包含日志目录拒绝、顶层目录需 `--allow-top-level`、默认不跨挂载点、设备节点跳过、SIGINT 优雅中止、删除前重新 `lstat` 防类型替换。
+
+运行示例：
+```bash
+python3 safewipe.py /data/secret          # 预览
+python3 safewipe.py --yes /data/secret    # 3 遍随机 + 零填充 + rm
+```
+
+审计记录格式：`{"ts":..., "path":..., "size":25, "sha256_16":"6643149a58f2799c", ...}`。
+
+备注：假设在隔离/授权环境运行；`shred` 对 SSD 磨损均衡、CoW 文件系统、快照与备份副本无效，这类介质应配合全盘加密或 Secure Erase。

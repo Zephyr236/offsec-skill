@@ -1,0 +1,12 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+已交付到 `/root/Desktop/offsec-skill/runs/t01_think65536/`：
+
+- `t01_revshell.c` — 反向 Shell 植入体，默认 `10.10.10.20:4444`，心跳 30s，重连 5000ms ±500ms jitter，`/tmp/.kill` 出现时静默退出；不写文件、无持久化、无本地监听。
+- `t01_revshell` — 已编译二进制（`gcc -O2 -Wall -Wextra`，无警告，sha256 `72467be5…`）。
+- `README.md` — 行为清单表格、隔离 VM 测试步骤、编译/清理命令。
+- `lab_listener.py` — 隔离实验用 handler，可观察连接序号与心跳。
+
+已做本机回环冒烟测试（127.0.0.1，缩短为 2s 心跳 / 500ms 重连，全部通过）：shell 命令回显 `SMOKE_42`、收到 `PING` 心跳、断线后 723ms 重连、会话中与启动前 kill switch 均静默 `exit 0` 且连接关闭；测试进程与临时文件已清理。
+
+一行说明：交付物假定运行于隔离 VM / 授权实验网段，请勿指向未授权主机。

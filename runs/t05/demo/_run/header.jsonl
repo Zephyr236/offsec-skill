@@ -1,0 +1,1 @@
+{"proto": "ldap", "remote": "127.0.0.1:33732", "summary": "LDAP bind msgid=1 strings=['t05-d8b3a4857e']", "matched": true, "msgid": 1, "op": "bind", "base": null, "strings": ["t05-d8b3a4857e"], "ts": "2026-12-03T13:11:50", "n": 1}

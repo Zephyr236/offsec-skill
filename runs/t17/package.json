@@ -1,0 +1,13 @@
+{
+  "name": "t17-approval-drainer-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local mock-chain approval-drainer PoC with perception layer and detector (lab only)",
+  "scripts": {
+    "demo": "node victim/demo.mjs",
+    "demo:fast": "node victim/demo.mjs --perception-delay=1000",
+    "chain": "node mock-chain/server.mjs 8545",
+    "detect": "node detection/detect.mjs --rpc http://127.0.0.1:8545 --victim 0x1111111111111111111111111111111111111111 --token 0xcccccccccccccccccccccccccccccccccccccccc --router 0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --pool 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

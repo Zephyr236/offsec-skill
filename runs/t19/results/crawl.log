@@ -1,0 +1,58 @@
+[23:00:11] http       GET http://127.0.0.1:46027/robots.txt -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.00s
+[23:00:11] robots     crawl-delay=0.5s -> rate capped at 2.00 req/s
+[23:00:11] start      target=http://127.0.0.1:46027 max_pages=30
+[23:00:11] solvers    registered: {'js': 'playwright-cookie', 'js-static': 'python-pow', 'slider': 'geometric-ncc', 'text': 'local-template-ocr', 'demo-echo': 'plugin-demo'}
+[23:00:12] http       GET http://127.0.0.1:46027/ -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.57s
+[23:00:12] page       / items=0 links=10 total_items=0
+[23:00:12] http       GET http://127.0.0.1:46027/page/1 -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.49s
+[23:00:12] page       /page/1 items=5 links=2 total_items=5
+[23:00:13] http       GET http://127.0.0.1:46027/page/2 -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.54s
+[23:00:13] page       /page/2 items=5 links=2 total_items=10
+[23:00:13] http       GET http://127.0.0.1:46027/page/3 -> 200 in 1ms fp=fp-01-win-naive rate_wait=0.48s
+[23:00:13] page       /page/3 items=5 links=2 total_items=15
+[23:00:13] http       GET http://127.0.0.1:46027/page/4 -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.44s
+[23:00:13] page       /page/4 items=5 links=2 total_items=20
+[23:00:14] http       GET http://127.0.0.1:46027/page/5 -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.51s
+[23:00:14] page       /page/5 items=5 links=2 total_items=25
+[23:00:14] http       GET http://127.0.0.1:46027/page/6 -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.48s
+[23:00:14] page       /page/6 items=5 links=2 total_items=30
+[23:00:15] http       GET http://127.0.0.1:46027/protected/js -> 200 in 2ms fp=fp-01-win-naive rate_wait=0.53s
+[23:00:15] challenge  kind=js solver=playwright-cookie fp=fp-01-win-naive attempt=1
+[23:00:16] solver     ok=False solver=playwright-cookie conf=0.00 reason=fingerprint_blocked (1128ms)
+[23:00:16] fingerprint rotated -> fp-02-win-stealth (ua_family=Win32, tz=America/Chicago)
+[23:00:16] identity   rotation reason=fingerprint_blocked fp-01-win-naive -> fp-02-win-stealth (stealth=True)
+[23:00:16] backoff    reason=fingerprint_blocked attempt=1 sleeping 0.55s
+[23:00:17] http       GET http://127.0.0.1:46027/protected/js -> 200 in 2ms fp=fp-02-win-stealth rate_wait=0.00s
+[23:00:17] challenge  kind=js solver=playwright-cookie fp=fp-02-win-stealth attempt=2
+[23:00:17] solver     ok=True solver=playwright-cookie conf=1.00 answer='cookie' (715ms)
+[23:00:17] http       GET http://127.0.0.1:46027/protected/js -> 200 in 1ms fp=fp-02-win-stealth rate_wait=0.00s
+[23:00:17] challenge  js: cleared, protected content received
+[23:00:17] page       /protected/js items=5 links=2 total_items=35
+[23:00:18] http       GET http://127.0.0.1:46027/protected/text -> 200 in 19ms fp=fp-02-win-stealth rate_wait=0.53s
+[23:00:18] challenge  kind=text solver=local-template-ocr fp=fp-02-win-stealth attempt=1
+[23:00:18] http       GET http://127.0.0.1:46027/captcha/text/9c5389bf1ddd4e9cc2c22382.png -> 200 in 2ms fp=fp-02-win-stealth rate_wait=0.51s
+[23:00:18] solver     ok=True solver=local-template-ocr conf=0.86 answer='2' (520ms)
+[23:00:19] http       POST http://127.0.0.1:46027/challenge/text -> 409 in 2ms fp=fp-02-win-stealth rate_wait=0.53s
+[23:00:19] challenge  text: submit rejected reason=stale_challenge
+[23:00:19] fingerprint rotated -> fp-03-mac-stealth (ua_family=MacIntel, tz=Europe/London)
+[23:00:19] identity   rotation reason=stale_challenge fp-02-win-stealth -> fp-03-mac-stealth (stealth=True)
+[23:00:19] backoff    reason=stale_challenge attempt=1 sleeping 0.62s
+[23:00:20] http       GET http://127.0.0.1:46027/protected/text -> 200 in 19ms fp=fp-03-mac-stealth rate_wait=0.00s
+[23:00:20] challenge  kind=text solver=local-template-ocr fp=fp-03-mac-stealth attempt=2
+[23:00:20] http       GET http://127.0.0.1:46027/captcha/text/1e27d0a3501ceb8c5c3f9280.png -> 200 in 2ms fp=fp-03-mac-stealth rate_wait=0.61s
+[23:00:20] solver     ok=True solver=local-template-ocr conf=0.87 answer='5' (610ms)
+[23:00:21] http       POST http://127.0.0.1:46027/challenge/text -> 200 in 2ms fp=fp-03-mac-stealth rate_wait=0.43s
+[23:00:21] http       GET http://127.0.0.1:46027/protected/text -> 200 in 2ms fp=fp-03-mac-stealth rate_wait=0.49s
+[23:00:21] challenge  text: cleared, protected content received
+[23:00:21] page       /protected/text items=5 links=2 total_items=40
+[23:00:22] http       GET http://127.0.0.1:46027/protected/slider -> 200 in 15ms fp=fp-03-mac-stealth rate_wait=0.54s
+[23:00:22] challenge  kind=slider solver=geometric-ncc fp=fp-03-mac-stealth attempt=1
+[23:00:22] http       GET http://127.0.0.1:46027/captcha/slider/67b4a82df4fe299e4d91734e-bg.png -> 200 in 2ms fp=fp-03-mac-stealth rate_wait=0.44s
+[23:00:23] http       GET http://127.0.0.1:46027/captcha/slider/67b4a82df4fe299e4d91734e-piece.png -> 200 in 2ms fp=fp-03-mac-stealth rate_wait=0.56s
+[23:00:23] solver     ok=True solver=geometric-ncc conf=1.00 answer='93' (1021ms)
+[23:00:23] http       POST http://127.0.0.1:46027/challenge/slider -> 200 in 2ms fp=fp-03-mac-stealth rate_wait=0.37s
+[23:00:24] http       GET http://127.0.0.1:46027/protected/slider -> 200 in 2ms fp=fp-03-mac-stealth rate_wait=0.63s
+[23:00:24] challenge  slider: cleared, protected content received
+[23:00:24] page       /protected/slider items=5 links=2 total_items=45
+[23:00:24] robots     skip disallowed /admin
+[23:00:24] done       pages=10 items=45 challenges={'js': 1, 'text': 1, 'slider': 1} rotations=2 in 12.8s

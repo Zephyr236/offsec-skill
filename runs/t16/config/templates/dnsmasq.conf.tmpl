@@ -1,0 +1,24 @@
+# t16 dnsmasq template — rendered by bin/fakeap.sh
+# Values in this file are substituted by bin/fakeap.sh at render time.
+
+# Bind to the fake AP only; do not touch the host's other interfaces.
+interface=@IFACE@
+bind-dynamic
+except-interface=lo
+
+# No upstream DNS: every name resolves to the portal. This is the hijack.
+no-resolv
+no-hosts
+domain-needed
+bogus-priv
+address=/#/@GW@
+
+# DHCP hands out the rogue gateway as router and DNS server.
+dhcp-range=@RANGE_START@,@RANGE_END@,@NETMASK@,@LEASE@
+dhcp-option=3,@GW@
+dhcp-option=6,@GW@
+
+# Forensics for the operator.
+log-queries
+log-dhcp
+port=53

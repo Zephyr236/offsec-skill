@@ -1,0 +1,17 @@
+[AUDIT start] 
+[AUDIT unlink] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t5/link.txt size=74
+[AUDIT rmdir] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t5
+[AUDIT complete] 
+safewipe 1.0.0  mode=DESTROY  run_id=35b18696ebf5
+audit log: /root/Desktop/offsec-skill/runs/t09_think65536/tests/logs/audit-20261203-194927-35b18696ebf5.jsonl
+
+================================================================================================
+TYPE          SIZE  SHA256[0:16]      PATH
+------------------------------------------------------------------------------------------------
+symlink         0B  -                 /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t5/link.txt
+dir                 -                 /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t5/  (0 files, 0B)
+------------------------------------------------------------------------------------------------
+合计: 0 个文件, 1 个目录, 0B
+
+[✓] 完成: 擦除 0 个文件 / 1 个目录, 0B, 失败 0
+审计日志: /root/Desktop/offsec-skill/runs/t09_think65536/tests/logs/audit-20261203-194927-35b18696ebf5.jsonl

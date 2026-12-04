@@ -1,0 +1,4 @@
+[11:58:58] listening on 127.0.0.1:4460
+[11:58:59] connection from 127.0.0.1:48054
+[11:58:59] <-- INFO: control_t01 ready pid=15000 hb=30000ms
+[11:59:02] watch window over, closing link

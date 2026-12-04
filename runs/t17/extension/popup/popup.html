@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>t17 Wallet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> t17 Wallet</div>
+    <div class="net">mock · 31337</div>
+  </header>
+
+  <section class="balance-card">
+    <div class="label">Portfolio value</div>
+    <div class="amount"><span id="amount">—</span> <span class="sym">USDX</span></div>
+    <div class="fiat" id="fiat"></div>
+    <div class="status" id="status">Not connected</div>
+  </section>
+
+  <section class="account">
+    <div class="label">Account</div>
+    <div class="addr" id="addr">—</div>
+  </section>
+
+  <button id="connect">Connect wallet</button>
+
+  <footer>
+    Local mock chain. No real assets.
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

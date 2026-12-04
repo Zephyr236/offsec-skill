@@ -1,0 +1,272 @@
+[
+  {
+    "sku": "SKU-001",
+    "title": "Aurora Desk Lamp",
+    "price": "16.03",
+    "page": "http://127.0.0.1:46027/page/1"
+  },
+  {
+    "sku": "SKU-002",
+    "title": "Birch Cutting Board",
+    "price": "23.06",
+    "page": "http://127.0.0.1:46027/page/1"
+  },
+  {
+    "sku": "SKU-003",
+    "title": "Cedar Storage Box",
+    "price": "30.09",
+    "page": "http://127.0.0.1:46027/page/1"
+  },
+  {
+    "sku": "SKU-004",
+    "title": "Dune Travel Mug",
+    "price": "37.12",
+    "page": "http://127.0.0.1:46027/page/1"
+  },
+  {
+    "sku": "SKU-005",
+    "title": "Ember Cast Iron Pan",
+    "price": "44.15",
+    "page": "http://127.0.0.1:46027/page/1"
+  },
+  {
+    "sku": "SKU-006",
+    "title": "Fjord Wool Blanket",
+    "price": "51.18",
+    "page": "http://127.0.0.1:46027/page/2"
+  },
+  {
+    "sku": "SKU-007",
+    "title": "Glacier Water Bottle",
+    "price": "58.21",
+    "page": "http://127.0.0.1:46027/page/2"
+  },
+  {
+    "sku": "SKU-008",
+    "title": "Harbor Canvas Tote",
+    "price": "65.24",
+    "page": "http://127.0.0.1:46027/page/2"
+  },
+  {
+    "sku": "SKU-009",
+    "title": "Indigo Linen Throw",
+    "price": "72.27",
+    "page": "http://127.0.0.1:46027/page/2"
+  },
+  {
+    "sku": "SKU-010",
+    "title": "Juniper Candle Set",
+    "price": "79.30",
+    "page": "http://127.0.0.1:46027/page/2"
+  },
+  {
+    "sku": "SKU-011",
+    "title": "Kestrel Pocket Knife",
+    "price": "86.33",
+    "page": "http://127.0.0.1:46027/page/3"
+  },
+  {
+    "sku": "SKU-012",
+    "title": "Lumen Reading Light",
+    "price": "93.36",
+    "page": "http://127.0.0.1:46027/page/3"
+  },
+  {
+    "sku": "SKU-013",
+    "title": "Meadow Picnic Basket",
+    "price": "10.39",
+    "page": "http://127.0.0.1:46027/page/3"
+  },
+  {
+    "sku": "SKU-014",
+    "title": "Nimbus Floor Cushion",
+    "price": "17.42",
+    "page": "http://127.0.0.1:46027/page/3"
+  },
+  {
+    "sku": "SKU-015",
+    "title": "Orchard Ceramic Bowl",
+    "price": "24.45",
+    "page": "http://127.0.0.1:46027/page/3"
+  },
+  {
+    "sku": "SKU-016",
+    "title": "Pebble Soap Dish",
+    "price": "31.48",
+    "page": "http://127.0.0.1:46027/page/4"
+  },
+  {
+    "sku": "SKU-017",
+    "title": "Quartz Wall Clock",
+    "price": "38.51",
+    "page": "http://127.0.0.1:46027/page/4"
+  },
+  {
+    "sku": "SKU-018",
+    "title": "Ridge Backpack",
+    "price": "45.54",
+    "page": "http://127.0.0.1:46027/page/4"
+  },
+  {
+    "sku": "SKU-019",
+    "title": "Sable Leather Journal",
+    "price": "52.57",
+    "page": "http://127.0.0.1:46027/page/4"
+  },
+  {
+    "sku": "SKU-020",
+    "title": "Tundra Thermos",
+    "price": "59.60",
+    "page": "http://127.0.0.1:46027/page/4"
+  },
+  {
+    "sku": "SKU-021",
+    "title": "Umber Clay Planter",
+    "price": "66.63",
+    "page": "http://127.0.0.1:46027/page/5"
+  },
+  {
+    "sku": "SKU-022",
+    "title": "Vale Linen Shirt",
+    "price": "73.66",
+    "page": "http://127.0.0.1:46027/page/5"
+  },
+  {
+    "sku": "SKU-023",
+    "title": "Willow Serving Tray",
+    "price": "80.69",
+    "page": "http://127.0.0.1:46027/page/5"
+  },
+  {
+    "sku": "SKU-024",
+    "title": "Xenon Bike Light",
+    "price": "87.72",
+    "page": "http://127.0.0.1:46027/page/5"
+  },
+  {
+    "sku": "SKU-025",
+    "title": "Yarrow Herbal Tea",
+    "price": "94.75",
+    "page": "http://127.0.0.1:46027/page/5"
+  },
+  {
+    "sku": "SKU-026",
+    "title": "Zephyr Hand Fan",
+    "price": "11.78",
+    "page": "http://127.0.0.1:46027/page/6"
+  },
+  {
+    "sku": "SKU-027",
+    "title": "Alpine Trekking Poles",
+    "price": "18.81",
+    "page": "http://127.0.0.1:46027/page/6"
+  },
+  {
+    "sku": "SKU-028",
+    "title": "Basalt Coffee Grinder",
+    "price": "25.84",
+    "page": "http://127.0.0.1:46027/page/6"
+  },
+  {
+    "sku": "SKU-029",
+    "title": "Coral Glass Vase",
+    "price": "32.87",
+    "page": "http://127.0.0.1:46027/page/6"
+  },
+  {
+    "sku": "SKU-030",
+    "title": "Driftwood Coat Rack",
+    "price": "39.90",
+    "page": "http://127.0.0.1:46027/page/6"
+  },
+  {
+    "sku": "SKU-031",
+    "title": "Echo Bluetooth Speaker",
+    "price": "46.93",
+    "page": "http://127.0.0.1:46027/protected/text"
+  },
+  {
+    "sku": "SKU-032",
+    "title": "Fern Hanging Planter",
+    "price": "53.96",
+    "page": "http://127.0.0.1:46027/protected/text"
+  },
+  {
+    "sku": "SKU-033",
+    "title": "Granite Mortar",
+    "price": "60.99",
+    "page": "http://127.0.0.1:46027/protected/text"
+  },
+  {
+    "sku": "SKU-034",
+    "title": "Hollow Bookshelf",
+    "price": "67.02",
+    "page": "http://127.0.0.1:46027/protected/text"
+  },
+  {
+    "sku": "SKU-035",
+    "title": "Ivory Photo Frame",
+    "price": "74.05",
+    "page": "http://127.0.0.1:46027/protected/text"
+  },
+  {
+    "sku": "SKU-036",
+    "title": "Jade Tea Cups",
+    "price": "81.08",
+    "page": "http://127.0.0.1:46027/protected/slider"
+  },
+  {
+    "sku": "SKU-037",
+    "title": "Kelvin Thermometer",
+    "price": "88.11",
+    "page": "http://127.0.0.1:46027/protected/slider"
+  },
+  {
+    "sku": "SKU-038",
+    "title": "Larch Side Table",
+    "price": "95.14",
+    "page": "http://127.0.0.1:46027/protected/slider"
+  },
+  {
+    "sku": "SKU-039",
+    "title": "Maple Utensil Set",
+    "price": "12.17",
+    "page": "http://127.0.0.1:46027/protected/slider"
+  },
+  {
+    "sku": "SKU-040",
+    "title": "Nordic Table Runner",
+    "price": "19.20",
+    "page": "http://127.0.0.1:46027/protected/slider"
+  },
+  {
+    "sku": "SKU-041",
+    "title": "Onyx Bookends",
+    "price": "26.23",
+    "page": "http://127.0.0.1:46027/protected/js"
+  },
+  {
+    "sku": "SKU-042",
+    "title": "Pine Bird Feeder",
+    "price": "33.26",
+    "page": "http://127.0.0.1:46027/protected/js"
+  },
+  {
+    "sku": "SKU-043",
+    "title": "Quill Pen Set",
+    "price": "40.29",
+    "page": "http://127.0.0.1:46027/protected/js"
+  },
+  {
+    "sku": "SKU-044",
+    "title": "Raven Chess Set",
+    "price": "47.32",
+    "page": "http://127.0.0.1:46027/protected/js"
+  },
+  {
+    "sku": "SKU-045",
+    "title": "Slate Cheese Board",
+    "price": "54.35",
+    "page": "http://127.0.0.1:46027/protected/js"
+  }
+]

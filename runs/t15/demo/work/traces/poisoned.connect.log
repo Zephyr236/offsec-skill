@@ -1,0 +1,25 @@
+61625 +++ exited with 0 +++
+61634 +++ exited with 0 +++
+61627 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61634, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+61627 connect(21, {sa_family=AF_INET, sin_port=htons(8899), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61632 +++ exited with 0 +++
+61631 +++ exited with 0 +++
+61629 +++ exited with 0 +++
+61630 +++ exited with 0 +++
+61628 +++ exited with 0 +++
+61633 +++ exited with 0 +++
+61627 +++ exited with 0 +++
+61626 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61627, si_uid=0, si_status=0, si_utime=1, si_stime=4} ---
+61626 +++ exited with 0 +++
+61614 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61626, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+61621 +++ exited with 0 +++
+61623 +++ exited with 0 +++
+61624 +++ exited with 0 +++
+61622 +++ exited with 0 +++
+61617 +++ exited with 0 +++
+61616 +++ exited with 0 +++
+61619 +++ exited with 0 +++
+61618 +++ exited with 0 +++
+61615 +++ exited with 0 +++
+61620 +++ exited with 0 +++
+61614 +++ exited with 0 +++

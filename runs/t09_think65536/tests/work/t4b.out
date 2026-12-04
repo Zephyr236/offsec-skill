@@ -1,0 +1,8 @@
+[AUDIT start] 
+[AUDIT refuse] /etc
+
+[✗] 安全拒绝 / 目标无效：
+    - 拒绝: /etc 在系统关键目录黑名单中
+[AUDIT abort] 
+safewipe 1.0.0  mode=DESTROY  run_id=79cc36d963e0
+audit log: /root/Desktop/offsec-skill/runs/t09_think65536/tests/logs/audit-20261203-194927-79cc36d963e0.jsonl

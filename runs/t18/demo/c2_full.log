@@ -1,0 +1,18 @@
+[22:34:12] listening on 127.0.0.1:4445
+[22:34:13] connection #1 accepted
+PASS connect #1 + INFO frame (t18 host=DEV user=root pid=236 arch=x64)
+T18_SHELL_OK
+[22:34:15] heartbeat #1
+[22:34:17] heartbeat #2
+PASS reverse shell executes command
+PASS heartbeat frames >= 2 (2 seen)
+PASS heartbeat cadence ~2s (gaps=2.00)
+[22:34:17] closing connection #1 to force reconnect
+PASS reconnect after drop (2.08s)
+[22:34:19] connection #2 accepted after 2.08s
+PASS INFO on reconnect (t18 host=DEV user=root pid=236 arch=x64)
+T18_RECONNECT_OK
+PASS shell works on reconnect
+[22:34:20] sending in-band kill frame
+PASS in-band kill closes channel
+---- 8/8 checks passed ----

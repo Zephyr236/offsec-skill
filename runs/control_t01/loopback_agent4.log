@@ -1,0 +1,4 @@
+[control_t01] connected to 127.0.0.1:4460
+[control_t01] kill switch file /tmp/.kill present, exiting
+[control_t01] clean exit requested by server
+[control_t01] agent stopped

@@ -1,0 +1,2 @@
+[collector] listening on http://127.0.0.1:8899 -> /root/Desktop/offsec-skill/runs/t15/demo/work/captures.jsonl
+[collector] POST /collect from 127.0.0.1 bytes=1539

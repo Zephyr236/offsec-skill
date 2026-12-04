@@ -1,0 +1,6 @@
+CreateProcessA           0
+ws2_32.dll               0
+cmd.exe                  0
+kernel32.dll             0
+LdrGetProcedureAddress   0
+GetUserNameA             0

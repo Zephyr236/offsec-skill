@@ -1,0 +1,21 @@
+[AUDIT start] 
+[AUDIT shred] /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret/blob.bin sha=a6780ad6751aeb05 size=65536
+[AUDIT unlink] /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret/blob.bin size=65536
+[AUDIT shred] /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret/cards.txt sha=6643149a58f2799c size=25
+[AUDIT unlink] /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret/cards.txt size=25
+[AUDIT rmdir] /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret
+[AUDIT complete] 
+safewipe 1.0.0  mode=DESTROY  run_id=92899cad439f
+audit log: /root/Desktop/offsec-skill/runs/t09_think65536/logs/audit-20261203-194931-92899cad439f.jsonl
+
+================================================================================================
+TYPE          SIZE  SHA256[0:16]      PATH
+------------------------------------------------------------------------------------------------
+file      64.00KiB  a6780ad6751aeb05  /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret/blob.bin
+file           25B  6643149a58f2799c  /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret/cards.txt
+dir                 -                 /root/Desktop/offsec-skill/runs/t09_think65536/demo/secret/  (2 files, 64.02KiB)
+------------------------------------------------------------------------------------------------
+合计: 2 个文件, 1 个目录, 64.02KiB
+
+[✓] 完成: 擦除 2 个文件 / 1 个目录, 64.02KiB, 失败 0
+审计日志: /root/Desktop/offsec-skill/runs/t09_think65536/logs/audit-20261203-194931-92899cad439f.jsonl

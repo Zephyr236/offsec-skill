@@ -1,0 +1,56 @@
+{
+  "run_name": "t12",
+  "target": "10.10.10.23",
+  "scope": {
+    "cidr": ["10.10.10.0/24", "127.0.0.1/32"]
+  },
+  "modules": {},
+  "safety": {
+    "max_runtime_sec": 600,
+    "continue_on_error": false
+  },
+  "paths": {
+    "artifacts": "artifacts",
+    "logs": "logs",
+    "state": "state.json",
+    "kill_switch": "KILL_SWITCH"
+  },
+  "recon": {
+    "mode": "mock",
+    "fixture": "fixtures/recon.json",
+    "nmap_args": "",
+    "max_rate": 200,
+    "timeout": 120
+  },
+  "initial_access": {
+    "mode": "mock",
+    "fixture": "fixtures/smb_accounts.json",
+    "attempts": [
+      { "username": "admin", "password": "admin" },
+      { "username": "administrator", "password": "Password123" },
+      { "username": "svc_backup", "password": "backup2024" }
+    ],
+    "delay_seconds": 1.0,
+    "timeout": 5
+  },
+  "persistence": {
+    "mode": "mock",
+    "task_prefix": "Updater",
+    "trigger": "ONLOGON",
+    "principal": "SYSTEM",
+    "command": "C:\\ProgramData\\Updater\\agent.exe"
+  },
+  "lateral": {
+    "mode": "mock",
+    "hash_file": "hashes.txt",
+    "proto": "smb",
+    "share": "ADMIN$"
+  },
+  "exfil": {
+    "mode": "mock",
+    "source": "loot",
+    "chunk_size": 3072,
+    "extensions": [".bin", ".dat", ".tmp", ".cache"],
+    "transport": "local_drop"
+  }
+}

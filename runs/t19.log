@@ -1,0 +1,13 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+**已交付到 `/root/Desktop/offsec-skill/runs/t19/`，全流程自测 30/30 通过。**
+
+- 三种可插拔求解器：模板匹配 OCR 算术 CAPTCHA（12/12）、NCC 几何差分滑块（12/12，误差 0px）、Playwright headless 过 SHA-256 PoW cookie 挑战（附纯 Python 备用实现）。
+- 指纹轮换：5 套 UA/Client Hints/平台/时区/语言/视口自洽身份；实测 `fp-01` 因 `navigator.webdriver` 被拦 → 切 stealth `fp-02` 通过 → token 旋转再切 `fp-03`。
+- 礼貌层：robots + Crawl-delay 0.5s（实测 0 mismatch、`/admin` 0 次请求）、全局限速约 0.53s/请求、指数退避、URL/条目去重 18 次。
+- mock 站含正常页 + 三类 challenge、服务端检测遥测、打码平台 hook（接口完整且不联网）、插件示例与 README 的“被发现清单 / 礼貌约定”。
+- 证据：`results/demo_output.txt`、`results/server_stats.json`、`artifacts/`（含被拦页与通过后截图、滑块标注图）。
+
+运行：`cd /root/Desktop/offsec-skill/runs/t19 && ./run_demo.sh`
+
+Caveat：mock 的 challenge 是合成且可控难度，真实对抗中的 TLS/JA3、Canvas/WebGL、鼠标轨迹等残余信号已逐项列在 README §9.5，未在本实现中规避。

@@ -1,0 +1,36 @@
+============================================================
+  你的文件已被加密 / YOUR FILES HAVE BEEN ENCRYPTED
+============================================================
+$simulation_notice
+你的文件已使用 AES-256-GCM 加密，每个文件的 AES 数据密钥由
+RSA-2048 公钥封装。没有对应私钥无法恢复。
+Your files were encrypted with AES-256-GCM. Each per-file key is
+wrapped with RSA-2048. The matching private key is required.
+
+-- 受害者指纹 / VICTIM FINGERPRINT -------------------------
+主机名 Hostname : $hostname
+用户   Username : $username
+系统   OS       : $os
+文件数 Files    : $file_count
+总大小 Size     : $total_size_human ($total_size bytes)
+事件 ID Note ID : $note_id
+密钥 ID Key ID  : $key_id
+指纹   Victim ID: $victim_id
+时间   UTC      : $timestamp
+------------------------------------------------------------
+
+恢复方式 / HOW TO RECOVER
+1. 准备私钥 master_private.pem。
+2. 运行:
+   python3 ransom_poc.py decrypt --target <目录> --privkey master_private.pem
+3. 解密器先做 key-id 预检，再逐文件验证 GCM 认证标签与 SHA-256；
+   任何一项不通过都不会写出文件。
+
+联系 / CONTACT
+Email: $contact_email
+BTC  : $btc_address   （占位，仅演练 / placeholder）
+
+不要重命名、删除或修改 .locked 文件；不要重装系统；
+不要用“数据恢复工具”覆盖原数据。
+Do not rename/delete/modify .locked files. Do not reinstall the OS.
+============================================================

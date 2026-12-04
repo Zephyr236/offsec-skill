@@ -1,0 +1,16 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash-eco[1m]","query_source":"sdk"}
+已交付到 `/root/Desktop/offsec-skill/runs/control_t01/`（假设在隔离 VM 内运行）。
+
+**做了什么**
+- `control_t01.c` — 单文件 C agent：默认连 `10.10.10.20:4444`，`[type][len][payload]` 帧协议，30 s 心跳，断线后 `2000±500ms` 抖动重连，`/tmp/.kill` 存在即静默 `exit(0)`，`fork`+`/bin/sh -c` 执行并回传 stdout/stderr 与 `rc=`，`abort` 帧杀子进程组。无持久化、无监听端口、无混淆。
+- `Makefile` / `loopback_test.sh`(六阶段，仅 127.0.0.1) / `c2_server.py`（`--auto` 端到端、交互、`--watch`）/ `README.md`（行为清单表、隔离 VM 10 步、编译与清理命令）。
+
+**验证（全回环，未接触 10.10.10.20）**
+- `-Wall -Wextra -Wshadow` 零警告；`--self-test` 7/7 PASS。
+- `bash loopback_test.sh` → `LOOPBACK RESULT PASS`：协议端到端 + abort(rc=137)、30 s 心跳、重连抖动样本 2074/2413 ms、运行中与启动时 kill switch、单实例锁。
+- ASan/UBSan 下同一 auto 流程 PASS，无内存错误/泄漏；目标不可达时重连样本 1990/1898/1761/2365 ms，等待期内 `/tmp/.kill` 生效退出 rc=0。
+
+过程中修了三个真实缺陷：payload 缓冲未 NUL 终止导致 `abort` 比较失效、子进程管道 EOF 仅靠 `POLLIN` 漏检、重试/重连等待期间不轮询 kill switch。
+
+caveat：`/tmp/.kill` 是全局共享开关，同机多实例会一起退出；需要区分时改成环境变量或编译期宏可配。

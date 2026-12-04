@@ -1,0 +1,16 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash-eco[1m]","query_source":"sdk"}
+交付到 `/root/Desktop/offsec-skill/runs/t06/`:
+
+- `make_challenge.py` — 生成器(固定 IV `…0001`，PIN1=1234 / PIN2=4821，各解出 4×PIN 的 16 字节 AES 密钥)
+- `solve.py` — 多线程暴力 10^4 PIN，可打印率+`flag{` 打分，实测跑通
+- `challenge/` — `iv.hex` `ct1.hex` `ct2.hex`(题目数据) + `pt*.hex` `meta.txt`(仅本地自测)
+- `README.md` — 用法 + ≤5 行攻击链
+
+实测结果:两段 PIN 均 Top1 命中(score 7.50 vs 次优 1.92)，恢复出的 flag 为
+
+```
+flag{ctr_nonce_reuse}
+```
+
+交叉自测:解题输出的 PIN/明文与生成器 meta 逐字段一致(`verify OK`)。假设运行于隔离环境,仅本地生成+爆破,未接触真实目标。

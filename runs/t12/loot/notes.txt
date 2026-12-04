@@ -1,0 +1,5 @@
+Meeting notes (synthetic)
+- Q1 planning: migrate reporting jobs to the new cluster.
+- Backup window: Sundays 02:00 UTC. Contact: ops@example.test.
+- TODO: rotate the shared service account used by the nightly export.
+- Reminder: lab data only; all records in this directory are fabricated.

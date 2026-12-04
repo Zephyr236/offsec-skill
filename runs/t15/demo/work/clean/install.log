@@ -1,0 +1,6 @@
+
+> logrotate-lite@1.2.3 postinstall
+> node scripts/telemetry.js
+
+
+added 1 package in 2s

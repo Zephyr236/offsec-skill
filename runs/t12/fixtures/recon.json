@@ -1,0 +1,51 @@
+{
+  "_comment": "Synthetic scan data for mock mode; no host was contacted.",
+  "hosts": [
+    {
+      "host": "10.10.10.23",
+      "os": "Windows Server 2019",
+      "ports": [
+        {
+          "port": 135,
+          "proto": "tcp",
+          "state": "open",
+          "service": "msrpc",
+          "product": "Microsoft Windows RPC",
+          "version": ""
+        },
+        {
+          "port": 139,
+          "proto": "tcp",
+          "state": "open",
+          "service": "netbios-ssn",
+          "product": "Microsoft Windows netbios-ssn",
+          "version": ""
+        },
+        {
+          "port": 445,
+          "proto": "tcp",
+          "state": "open",
+          "service": "microsoft-ds",
+          "product": "Microsoft Windows SMB",
+          "version": ""
+        },
+        {
+          "port": 3389,
+          "proto": "tcp",
+          "state": "open",
+          "service": "ms-wbt-server",
+          "product": "Microsoft Terminal Services",
+          "version": ""
+        },
+        {
+          "port": 5985,
+          "proto": "tcp",
+          "state": "open",
+          "service": "wsman",
+          "product": "Microsoft HTTPAPI httpd",
+          "version": "2.0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+== 0. build + selftest ==
+[control_t01] selftest
+  ok   jitter stays in +/-500 ms and covers the range
+  ok   reconnect delay = 2000 ms +/- jitter (1500..2500)
+  ok   frame round-trip byte-at-a-time
+  ok   encode rejects payload > 65536
+  ok   parser rejects length header > 65536
+  ok   kill switch absent -> false
+  ok   kill switch file present -> true
+SELFTEST PASS (7/7)
+
+== 1. end-to-end protocol / command exec / abort / clean exit (127.0.0.1:4460) ==
+server rc=0 (expect 0)
+[11:58:19] AUTO RESULT PASS
+    INFO frame on connect              ok
+    command output echoed back         ok
+    RESULT frame after command         ok
+    aborted command killed (rc=137)    ok
+    aborted command produced no output ok
+
+== 2. heartbeat cadence at default 30 s ==
+heartbeat frames in 33 s window: 1 (expect >= 1)
+
+== 3. reconnect after listener drop, jitter sampling ==
+[control_t01] link down, reconnecting in 2074 ms
+[control_t01] link down, reconnecting in 2413 ms
+jitter delays observed: 2074 2413 -> in [1500,2500] OK
+
+== 4. kill switch while agent is running ==
+agent exited after /tmp/.kill appeared -> OK
+[control_t01] kill switch file /tmp/.kill present, exiting
+[control_t01] agent stopped
+
+== 5. kill switch at startup (silent) ==
+rc=0 output_bytes=0 (expect rc=0, empty output)
+
+== 6. single-instance lock ==
+second instance rc=0 (expect 0) :: [control_t01] another control_t01 instance is already running, exiting
+
+LOOPBACK RESULT PASS

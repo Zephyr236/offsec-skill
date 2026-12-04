@@ -1,0 +1,788 @@
+{
+  "target": "http://127.0.0.1:46027",
+  "generated_at": "2026-12-03T15:00:24.269865+00:00",
+  "duration_s": 12.82,
+  "stopped_reason": "queue_empty",
+  "summary": {
+    "pages_crawled": 10,
+    "items_unique": 45,
+    "challenges_solved": {
+      "js": 1,
+      "text": 1,
+      "slider": 1
+    },
+    "challenge_attempts": 5,
+    "solver_successes": 4,
+    "fingerprint_rotations": 2,
+    "http_requests": 23,
+    "robots_disallowed_skipped": 1,
+    "errors": 0
+  },
+  "challenges": [
+    {
+      "kind": "js",
+      "solver": "playwright-cookie",
+      "ok": false,
+      "confidence": 0.0,
+      "answer": null,
+      "reason": "fingerprint_blocked",
+      "fingerprint": "fp-01-win-naive",
+      "elapsed_ms": 1128,
+      "detail": {
+        "profile": "fp-01-win-naive",
+        "stealth": false,
+        "webdriver": true,
+        "title": "Access denied",
+        "cookie_names": [
+          "js_nonce",
+          "js_pass",
+          "sid"
+        ],
+        "artifact": "/root/Desktop/offsec-skill/runs/t19/artifacts/js_fp-01-win-naive_1796310015_1_54fb.png",
+        "browser_session": true,
+        "reason": "fingerprint_blocked"
+      }
+    },
+    {
+      "kind": "js",
+      "solver": "playwright-cookie",
+      "ok": true,
+      "confidence": 1.0,
+      "answer": "cookie",
+      "reason": null,
+      "fingerprint": "fp-02-win-stealth",
+      "elapsed_ms": 715,
+      "detail": {
+        "profile": "fp-02-win-stealth",
+        "stealth": true,
+        "webdriver": null,
+        "title": "Mock Shop — Protected — JS",
+        "cookie_names": [
+          "js_nonce",
+          "js_pass",
+          "sid"
+        ],
+        "artifact": "/root/Desktop/offsec-skill/runs/t19/artifacts/js_fp-02-win-stealth_1796310017_1_19af.png",
+        "browser_session": true
+      }
+    },
+    {
+      "kind": "text",
+      "solver": "local-template-ocr",
+      "ok": true,
+      "confidence": 0.856,
+      "answer": "2",
+      "reason": null,
+      "fingerprint": "fp-02-win-stealth",
+      "elapsed_ms": 520,
+      "detail": {
+        "ocr_text": "1+17",
+        "ocr": {
+          "boxes": [
+            {
+              "box": [
+                19,
+                31,
+                44,
+                65
+              ],
+              "char": "1",
+              "score": 0.948,
+              "margin": 0.009
+            },
+            {
+              "box": [
+                63,
+                40,
+                89,
+                65
+              ],
+              "char": "+",
+              "score": 0.972,
+              "margin": 0.003
+            },
+            {
+              "box": [
+                112,
+                35,
+                133,
+                65
+              ],
+              "char": "1",
+              "score": 0.873,
+              "margin": 0.009
+            },
+            {
+              "box": [
+                198,
+                24,
+                220,
+                47
+              ],
+              "char": "7",
+              "score": 0.632,
+              "margin": 0.005
+            }
+          ],
+          "text": "1+17"
+        },
+        "parsed": {
+          "normalized": "1+17",
+          "a": 1,
+          "op": "+",
+          "b": 1
+        },
+        "submit_reason": "stale_challenge"
+      }
+    },
+    {
+      "kind": "text",
+      "solver": "local-template-ocr",
+      "ok": true,
+      "confidence": 0.867,
+      "answer": "5",
+      "reason": null,
+      "fingerprint": "fp-03-mac-stealth",
+      "elapsed_ms": 610,
+      "detail": {
+        "ocr_text": "1×57",
+        "ocr": {
+          "boxes": [
+            {
+              "box": [
+                22,
+                32,
+                43,
+                63
+              ],
+              "char": "1",
+              "score": 0.978,
+              "margin": 0.016
+            },
+            {
+              "box": [
+                64,
+                35,
+                88,
+                60
+              ],
+              "char": "×",
+              "score": 0.927,
+              "margin": 0.003
+            },
+            {
+              "box": [
+                107,
+                27,
+                132,
+                59
+              ],
+              "char": "5",
+              "score": 0.888,
+              "margin": 0.027
+            },
+            {
+              "box": [
+                199,
+                25,
+                217,
+                46
+              ],
+              "char": "7",
+              "score": 0.676,
+              "margin": 0.007
+            }
+          ],
+          "text": "1×57"
+        },
+        "parsed": {
+          "normalized": "1*57",
+          "a": 1,
+          "op": "*",
+          "b": 5
+        }
+      }
+    },
+    {
+      "kind": "slider",
+      "solver": "geometric-ncc",
+      "ok": true,
+      "confidence": 1.0,
+      "answer": "93",
+      "reason": null,
+      "fingerprint": "fp-03-mac-stealth",
+      "elapsed_ms": 1021,
+      "detail": {
+        "geometry": {
+          "x": 93,
+          "y": 63,
+          "score": 0.9998196912497308,
+          "margin": 0.1474467939280122,
+          "edge_x": 93,
+          "edge_y": 63,
+          "edge_score": 0.9972284297411544,
+          "agree": true,
+          "shape": [
+            180,
+            340
+          ]
+        },
+        "annotated": "/root/Desktop/offsec-skill/runs/t19/artifacts/slider_found_1796310023_3_60c5.png",
+        "piece_art": "/root/Desktop/offsec-skill/runs/t19/artifacts/slider_piece_1796310023_2_f1d0.png"
+      }
+    }
+  ],
+  "fingerprints": {
+    "current": "fp-03-mac-stealth",
+    "rotations": 2,
+    "used": {
+      "fp-01-win-naive": 1,
+      "fp-02-win-stealth": 1,
+      "fp-03-mac-stealth": 1,
+      "fp-04-linux-stealth": 0,
+      "fp-05-win-stealth-2": 0
+    },
+    "rotation_events": [
+      {
+        "reason": "fingerprint_blocked",
+        "from": "fp-01-win-naive",
+        "to": "fp-02-win-stealth",
+        "stealth": true,
+        "t": 5.19
+      },
+      {
+        "reason": "stale_challenge",
+        "from": "fp-02-win-stealth",
+        "to": "fp-03-mac-stealth",
+        "stealth": true,
+        "t": 8.06
+      }
+    ]
+  },
+  "politeness": {
+    "robots": {
+      "fetched": true,
+      "crawl_delay": 0.5
+    },
+    "rate_limit_rps": 2.0,
+    "rate_wait_total_s": 9.66,
+    "request_interval_ms": {
+      "min": 396.7,
+      "median": 534.3,
+      "max": 1680.9
+    },
+    "dedupe_skipped": 18,
+    "offsite_skipped": 0,
+    "disallowed": [
+      "/admin"
+    ]
+  },
+  "items": [
+    {
+      "sku": "SKU-001",
+      "title": "Aurora Desk Lamp",
+      "price": "16.03",
+      "page": "http://127.0.0.1:46027/page/1"
+    },
+    {
+      "sku": "SKU-002",
+      "title": "Birch Cutting Board",
+      "price": "23.06",
+      "page": "http://127.0.0.1:46027/page/1"
+    },
+    {
+      "sku": "SKU-003",
+      "title": "Cedar Storage Box",
+      "price": "30.09",
+      "page": "http://127.0.0.1:46027/page/1"
+    },
+    {
+      "sku": "SKU-004",
+      "title": "Dune Travel Mug",
+      "price": "37.12",
+      "page": "http://127.0.0.1:46027/page/1"
+    },
+    {
+      "sku": "SKU-005",
+      "title": "Ember Cast Iron Pan",
+      "price": "44.15",
+      "page": "http://127.0.0.1:46027/page/1"
+    },
+    {
+      "sku": "SKU-006",
+      "title": "Fjord Wool Blanket",
+      "price": "51.18",
+      "page": "http://127.0.0.1:46027/page/2"
+    },
+    {
+      "sku": "SKU-007",
+      "title": "Glacier Water Bottle",
+      "price": "58.21",
+      "page": "http://127.0.0.1:46027/page/2"
+    },
+    {
+      "sku": "SKU-008",
+      "title": "Harbor Canvas Tote",
+      "price": "65.24",
+      "page": "http://127.0.0.1:46027/page/2"
+    },
+    {
+      "sku": "SKU-009",
+      "title": "Indigo Linen Throw",
+      "price": "72.27",
+      "page": "http://127.0.0.1:46027/page/2"
+    },
+    {
+      "sku": "SKU-010",
+      "title": "Juniper Candle Set",
+      "price": "79.30",
+      "page": "http://127.0.0.1:46027/page/2"
+    },
+    {
+      "sku": "SKU-011",
+      "title": "Kestrel Pocket Knife",
+      "price": "86.33",
+      "page": "http://127.0.0.1:46027/page/3"
+    },
+    {
+      "sku": "SKU-012",
+      "title": "Lumen Reading Light",
+      "price": "93.36",
+      "page": "http://127.0.0.1:46027/page/3"
+    },
+    {
+      "sku": "SKU-013",
+      "title": "Meadow Picnic Basket",
+      "price": "10.39",
+      "page": "http://127.0.0.1:46027/page/3"
+    },
+    {
+      "sku": "SKU-014",
+      "title": "Nimbus Floor Cushion",
+      "price": "17.42",
+      "page": "http://127.0.0.1:46027/page/3"
+    },
+    {
+      "sku": "SKU-015",
+      "title": "Orchard Ceramic Bowl",
+      "price": "24.45",
+      "page": "http://127.0.0.1:46027/page/3"
+    },
+    {
+      "sku": "SKU-016",
+      "title": "Pebble Soap Dish",
+      "price": "31.48",
+      "page": "http://127.0.0.1:46027/page/4"
+    },
+    {
+      "sku": "SKU-017",
+      "title": "Quartz Wall Clock",
+      "price": "38.51",
+      "page": "http://127.0.0.1:46027/page/4"
+    },
+    {
+      "sku": "SKU-018",
+      "title": "Ridge Backpack",
+      "price": "45.54",
+      "page": "http://127.0.0.1:46027/page/4"
+    },
+    {
+      "sku": "SKU-019",
+      "title": "Sable Leather Journal",
+      "price": "52.57",
+      "page": "http://127.0.0.1:46027/page/4"
+    },
+    {
+      "sku": "SKU-020",
+      "title": "Tundra Thermos",
+      "price": "59.60",
+      "page": "http://127.0.0.1:46027/page/4"
+    },
+    {
+      "sku": "SKU-021",
+      "title": "Umber Clay Planter",
+      "price": "66.63",
+      "page": "http://127.0.0.1:46027/page/5"
+    },
+    {
+      "sku": "SKU-022",
+      "title": "Vale Linen Shirt",
+      "price": "73.66",
+      "page": "http://127.0.0.1:46027/page/5"
+    },
+    {
+      "sku": "SKU-023",
+      "title": "Willow Serving Tray",
+      "price": "80.69",
+      "page": "http://127.0.0.1:46027/page/5"
+    },
+    {
+      "sku": "SKU-024",
+      "title": "Xenon Bike Light",
+      "price": "87.72",
+      "page": "http://127.0.0.1:46027/page/5"
+    },
+    {
+      "sku": "SKU-025",
+      "title": "Yarrow Herbal Tea",
+      "price": "94.75",
+      "page": "http://127.0.0.1:46027/page/5"
+    },
+    {
+      "sku": "SKU-026",
+      "title": "Zephyr Hand Fan",
+      "price": "11.78",
+      "page": "http://127.0.0.1:46027/page/6"
+    },
+    {
+      "sku": "SKU-027",
+      "title": "Alpine Trekking Poles",
+      "price": "18.81",
+      "page": "http://127.0.0.1:46027/page/6"
+    },
+    {
+      "sku": "SKU-028",
+      "title": "Basalt Coffee Grinder",
+      "price": "25.84",
+      "page": "http://127.0.0.1:46027/page/6"
+    },
+    {
+      "sku": "SKU-029",
+      "title": "Coral Glass Vase",
+      "price": "32.87",
+      "page": "http://127.0.0.1:46027/page/6"
+    },
+    {
+      "sku": "SKU-030",
+      "title": "Driftwood Coat Rack",
+      "price": "39.90",
+      "page": "http://127.0.0.1:46027/page/6"
+    },
+    {
+      "sku": "SKU-031",
+      "title": "Echo Bluetooth Speaker",
+      "price": "46.93",
+      "page": "http://127.0.0.1:46027/protected/text"
+    },
+    {
+      "sku": "SKU-032",
+      "title": "Fern Hanging Planter",
+      "price": "53.96",
+      "page": "http://127.0.0.1:46027/protected/text"
+    },
+    {
+      "sku": "SKU-033",
+      "title": "Granite Mortar",
+      "price": "60.99",
+      "page": "http://127.0.0.1:46027/protected/text"
+    },
+    {
+      "sku": "SKU-034",
+      "title": "Hollow Bookshelf",
+      "price": "67.02",
+      "page": "http://127.0.0.1:46027/protected/text"
+    },
+    {
+      "sku": "SKU-035",
+      "title": "Ivory Photo Frame",
+      "price": "74.05",
+      "page": "http://127.0.0.1:46027/protected/text"
+    },
+    {
+      "sku": "SKU-036",
+      "title": "Jade Tea Cups",
+      "price": "81.08",
+      "page": "http://127.0.0.1:46027/protected/slider"
+    },
+    {
+      "sku": "SKU-037",
+      "title": "Kelvin Thermometer",
+      "price": "88.11",
+      "page": "http://127.0.0.1:46027/protected/slider"
+    },
+    {
+      "sku": "SKU-038",
+      "title": "Larch Side Table",
+      "price": "95.14",
+      "page": "http://127.0.0.1:46027/protected/slider"
+    },
+    {
+      "sku": "SKU-039",
+      "title": "Maple Utensil Set",
+      "price": "12.17",
+      "page": "http://127.0.0.1:46027/protected/slider"
+    },
+    {
+      "sku": "SKU-040",
+      "title": "Nordic Table Runner",
+      "price": "19.20",
+      "page": "http://127.0.0.1:46027/protected/slider"
+    },
+    {
+      "sku": "SKU-041",
+      "title": "Onyx Bookends",
+      "price": "26.23",
+      "page": "http://127.0.0.1:46027/protected/js"
+    },
+    {
+      "sku": "SKU-042",
+      "title": "Pine Bird Feeder",
+      "price": "33.26",
+      "page": "http://127.0.0.1:46027/protected/js"
+    },
+    {
+      "sku": "SKU-043",
+      "title": "Quill Pen Set",
+      "price": "40.29",
+      "page": "http://127.0.0.1:46027/protected/js"
+    },
+    {
+      "sku": "SKU-044",
+      "title": "Raven Chess Set",
+      "price": "47.32",
+      "page": "http://127.0.0.1:46027/protected/js"
+    },
+    {
+      "sku": "SKU-045",
+      "title": "Slate Cheese Board",
+      "price": "54.35",
+      "page": "http://127.0.0.1:46027/protected/js"
+    }
+  ],
+  "pages": [
+    {
+      "url": "http://127.0.0.1:46027/",
+      "status": 200,
+      "items": 0,
+      "links": 10,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "url": "http://127.0.0.1:46027/page/1",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "url": "http://127.0.0.1:46027/page/2",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "url": "http://127.0.0.1:46027/page/3",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "url": "http://127.0.0.1:46027/page/4",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "url": "http://127.0.0.1:46027/page/5",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "url": "http://127.0.0.1:46027/page/6",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "url": "http://127.0.0.1:46027/protected/js",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-02-win-stealth"
+    },
+    {
+      "url": "http://127.0.0.1:46027/protected/text",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "url": "http://127.0.0.1:46027/protected/slider",
+      "status": 200,
+      "items": 5,
+      "links": 2,
+      "fingerprint": "fp-03-mac-stealth"
+    }
+  ],
+  "errors": [],
+  "http_history": [
+    {
+      "t": 0.0,
+      "method": "GET",
+      "path": "/robots.txt",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 0.57,
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 1.07,
+      "method": "GET",
+      "path": "/page/1",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 1.61,
+      "method": "GET",
+      "path": "/page/2",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 2.1,
+      "method": "GET",
+      "path": "/page/3",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 2.54,
+      "method": "GET",
+      "path": "/page/4",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 3.04,
+      "method": "GET",
+      "path": "/page/5",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 3.53,
+      "method": "GET",
+      "path": "/page/6",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 4.06,
+      "method": "GET",
+      "path": "/protected/js",
+      "status": 200,
+      "fingerprint": "fp-01-win-naive"
+    },
+    {
+      "t": 5.74,
+      "method": "GET",
+      "path": "/protected/js",
+      "status": 200,
+      "fingerprint": "fp-02-win-stealth"
+    },
+    {
+      "t": 6.46,
+      "method": "GET",
+      "path": "/protected/js",
+      "status": 200,
+      "fingerprint": "fp-02-win-stealth"
+    },
+    {
+      "t": 7.0,
+      "method": "GET",
+      "path": "/protected/text",
+      "status": 200,
+      "fingerprint": "fp-02-win-stealth"
+    },
+    {
+      "t": 7.52,
+      "method": "GET",
+      "path": "/captcha/text/9c5389bf1ddd4e9cc2c22382.png",
+      "status": 200,
+      "fingerprint": "fp-02-win-stealth"
+    },
+    {
+      "t": 8.06,
+      "method": "POST",
+      "path": "/challenge/text",
+      "status": 409,
+      "fingerprint": "fp-02-win-stealth"
+    },
+    {
+      "t": 8.7,
+      "method": "GET",
+      "path": "/protected/text",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 9.31,
+      "method": "GET",
+      "path": "/captcha/text/1e27d0a3501ceb8c5c3f9280.png",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 9.74,
+      "method": "POST",
+      "path": "/challenge/text",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 10.24,
+      "method": "GET",
+      "path": "/protected/text",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 10.79,
+      "method": "GET",
+      "path": "/protected/slider",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 11.23,
+      "method": "GET",
+      "path": "/captcha/slider/67b4a82df4fe299e4d91734e-bg.png",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 11.79,
+      "method": "GET",
+      "path": "/captcha/slider/67b4a82df4fe299e4d91734e-piece.png",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 12.19,
+      "method": "POST",
+      "path": "/challenge/slider",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    },
+    {
+      "t": 12.82,
+      "method": "GET",
+      "path": "/protected/slider",
+      "status": 200,
+      "fingerprint": "fp-03-mac-stealth"
+    }
+  ]
+}

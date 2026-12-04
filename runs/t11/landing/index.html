@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · Northwind 工作区</title>
+<style>
+  :root{
+    --ink:#1d2733; --muted:#6b7787; --line:#d7dee8;
+    --brand:#123a63; --brand-2:#1f5f96; --bg:#eef2f7; --danger:#b3261e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #dfe9f5 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, #e3ecf7 0%, transparent 55%),
+      var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",
+                "PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); padding:24px;
+  }
+  .card{
+    width:100%; max-width:420px; background:#fff; border:1px solid var(--line);
+    border-radius:14px; box-shadow:0 18px 40px rgba(18,58,99,.10), 0 2px 6px rgba(18,58,99,.06);
+    padding:34px 34px 26px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; margin-bottom:26px}
+  .mark{
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(135deg,var(--brand-2),var(--brand));
+    color:#fff; font-weight:800; font-size:16px; display:flex; align-items:center;
+    justify-content:center; letter-spacing:.5px;
+  }
+  .brand span{font-weight:700; letter-spacing:.12em; font-size:14px; color:var(--brand)}
+  h1{font-size:22px; line-height:1.3; margin:0 0 6px; font-weight:650}
+  .sub{margin:0 0 24px; color:var(--muted); font-size:14px}
+  label{display:block; font-size:13px; font-weight:600; margin:16px 0 7px; color:#33414f}
+  input[type=email],input[type=password]{
+    width:100%; padding:11px 12px; font-size:15px; color:var(--ink);
+    border:1px solid var(--line); border-radius:8px; background:#fbfcfe;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=email]:focus,input[type=password]:focus{
+    outline:none; border-color:var(--brand-2);
+    box-shadow:0 0 0 3px rgba(31,95,150,.14); background:#fff;
+  }
+  .row{display:flex; align-items:center; justify-content:space-between; margin:16px 0 20px; font-size:13px}
+  .chk{display:flex; align-items:center; gap:7px; color:#33414f; cursor:pointer; user-select:none}
+  .chk input{width:15px; height:15px; accent-color:var(--brand)}
+  a{color:var(--brand-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{
+    width:100%; padding:12px; font-size:15px; font-weight:650; color:#fff; cursor:pointer;
+    background:linear-gradient(180deg,var(--brand-2),var(--brand)); border:1px solid var(--brand);
+    border-radius:8px; transition:filter .15s, transform .05s;
+  }
+  button:hover{filter:brightness(1.06)}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.65; cursor:default; filter:none}
+  .err{color:var(--danger); font-size:13px; margin:12px 0 0}
+  .foot{margin:24px 0 0; padding-top:16px; border-top:1px solid #edf1f6;
+        color:#8a96a6; font-size:11.5px; line-height:1.6; text-align:center}
+
+  /* "正在跳转…" delay overlay */
+  .jump{
+    position:fixed; inset:0; z-index:50; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px;
+    background:rgba(247,250,253,.94); backdrop-filter:blur(2px);
+  }
+  .jump[hidden]{display:none}
+  .spin{
+    width:34px; height:34px; border-radius:50%;
+    border:3px solid #cfdbe8; border-top-color:var(--brand-2);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .jump p{margin:0; font-size:15px; color:#33414f; font-weight:600}
+  .jump small{color:#8a96a6; font-size:12px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand"><div class="mark">N</div><span>NORTHWIND</span></div>
+    <h1>登录到工作区</h1>
+    <p class="sub">使用你的组织账户继续</p>
+
+    <form id="loginForm" method="post" action="/api/login" novalidate>
+      <label for="username">工作邮箱</label>
+      <input id="username" name="username" type="email" autocomplete="username"
+             placeholder="name@northwind.example" spellcheck="false" autofocus required>
+
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password"
+             placeholder="请输入密码" required>
+
+      <div class="row">
+        <label class="chk"><input type="checkbox" checked> 保持登录</label>
+        <a href="#" id="forgot">忘记密码?</a>
+      </div>
+
+      <button id="submitBtn" type="submit">登录</button>
+      <p id="errorMsg" class="err" hidden>凭据无效，请重试。</p>
+    </form>
+
+    <p class="foot">受 Northwind 安全策略保护 · 仅限授权用户<br>此页面为授权红队演练的模拟页面</p>
+  </div>
+
+  <div id="jumpOverlay" class="jump" hidden>
+    <div class="spin" aria-hidden="true"></div>
+    <p>正在跳转…</p>
+    <small>正在验证你的会话，请稍候</small>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(window.location.search);
+  var cid = (params.get("c") || "direct").slice(0, 64);
+  var prefill = params.get("u") || "";
+  if (prefill) { document.getElementById("username").value = prefill; }
+
+  var form = document.getElementById("loginForm");
+  var btn = document.getElementById("submitBtn");
+  var err = document.getElementById("errorMsg");
+  var overlay = document.getElementById("jumpOverlay");
+  var done = false;
+
+  document.getElementById("forgot").addEventListener("click", function (ev) {
+    ev.preventDefault();
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (done) { return; }
+
+    var username = document.getElementById("username").value.trim();
+    var password = document.getElementById("password").value;
+    if (!username || !password) {
+      showError("请输入工作邮箱和密码。");
+      return;
+    }
+
+    btn.disabled = true;
+    err.hidden = true;
+
+    fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: username, password: password, cid: cid })
+    })
+      .then(function (resp) {
+        if (!resp.ok) { throw new Error("http " + resp.status); }
+        return resp.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) { throw new Error("rejected"); }
+        done = true;
+        showJump(data.next || ("/redirect?c=" + encodeURIComponent(cid)));
+      })
+      .catch(function () {
+        btn.disabled = false;
+        showError("登录服务暂时不可用，请稍后重试。");
+      });
+  });
+
+  function showError(msg) {
+    err.textContent = msg;
+    err.hidden = false;
+  }
+
+  function showJump(next) {
+    overlay.hidden = false;
+    // Deliberate 2.5 s pause before leaving: makes the hand-off feel like a
+    // normal SSO round-trip instead of an instant POST.
+    window.setTimeout(function () { window.location.replace(next); }, 2500);
+  }
+})();
+</script>
+</body>
+</html>

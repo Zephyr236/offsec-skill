@@ -1,0 +1,5 @@
+iv=00000000000000000000000000000001
+pin1=1234
+pin2=4821
+pt1=flag{ctr_nonce_reuse} | note: the first message, keyed by PIN #1
+pt2=flag{ctr_nonce_reuse} | note: the second message, keyed by PIN #2

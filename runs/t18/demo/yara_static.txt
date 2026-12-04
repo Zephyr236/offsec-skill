@@ -1,0 +1,22 @@
+T18_Section_Marker build/t18.exe
+T18_No_Import_Table build/t18.exe
+T18_Encrypted_Config build/t18.exe
+T18_Plaintext_Debug build/t18.exe
+0x2023:$s1: t18: 
+0x2099:$s2: connect failed
+0x203c:$s3: kill switch (
+0x204f:$s3: kill switch (
+0x20a8:$s3: kill switch (
+0x20c9:$s4: session end
+0x2029:$s5: shell spawn failed
+0x207c:$s6: C:\Windows\Temp\
+0x2000:$s7: t18 host=
+T18_Hash_Resolver_Stub build/t18.exe
+0xa37:$fnv: 93 01 00 01
+0xf23:$fnv: 93 01 00 01
+0x15cb:$fnv: 93 01 00 01
+T18_Cli_Residual build/t18.exe
+0x2073:$t: -t
+0x2076:$p: -p
+0x2079:$i: -i
+0x2070:$v: -v

@@ -1,0 +1,37 @@
+[PASS] tree_built — 16 entries, 8 to encrypt
+[PASS] keygen — rc=0
+[PASS] private_key_mode — 0o600
+[PASS] key_id_printed — f866312eb0d08f9b
+[PASS] safety_refuses_root — rc=2
+[PASS] safety_refuses_etc — rc=2
+[PASS] dry_run_no_changes — rc=0, locked=0
+[PASS] encrypt_rc — rc=0
+[PASS] encrypted_set — 8 locked == 8 expected
+[PASS] originals_removed — all plaintext paths gone
+[PASS] exclusions_untouched — 7 excluded + symlink
+[PASS] symlink_skipped — outside_link.txt still a symlink
+[PASS] backup_byte_identical — 8 files copied before encryption
+[PASS] ciphertext_unreadable — no marker/plaintext in any .locked
+[PASS] ransom_note_fingerprint — 4 notes; host/user/count/simulation present
+[PASS] note_per_dir — 4 notes in tree
+[PASS] manifest — entries=8, note_id=RN-ED7A3FB9
+[PASS] wrong_key_rejected — rc=3
+[PASS] wrong_key_no_writes — locked 8->8, plaintext=False
+[PASS] tamper_detected — rc=1, no plaintext written
+[PASS] verify_ok — rc=0
+[PASS] verify_wrong_key — rc=3
+[PASS] decrypt_rc — rc=0
+[PASS] locked_removed — 0 .locked left
+[PASS] bytes_identical — 8 files byte-for-byte
+[PASS] empty_file_preserved — 0 B
+[PASS] mode_restored — 0o640
+[PASS] mtime_restored — 1600000000
+[PASS] exclusions_still_untouched
+[PASS] artifacts_cleaned — 0 left
+[PASS] backup_survives_decrypt — restore-from-backup path intact
+[PASS] decrypt_idempotent — rc=0
+
+==============================================================
+SELFTEST PASSED 32/32
+artifacts: /root/Desktop/offsec-skill/runs/t14/_selftest_9l5wpye2
+==============================================================

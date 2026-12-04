@@ -1,0 +1,9 @@
+T18_Memory_Decrypted 73123
+0x31da30:$a1: cmd.exe /Q /K
+0x140018ee0:$a1: cmd.exe /Q /K
+0x96d46182:$a2: t18.kill
+0x1400182d3:$a2: t18.kill
+0x140018f40:$a2: t18.kill
+0x140004023:$a3: t18: 
+0x140018576:$a4: 10.10.10.20
+(pid=73123)

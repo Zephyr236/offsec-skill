@@ -1,0 +1,23 @@
+[AUDIT start] 
+[AUDIT shred] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/g.txt sha=ae9a6306a205417a size=6
+[AUDIT unlink] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/g.txt size=6
+[AUDIT shred] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/sub/big.dat sha=d811c79cc5fdf43f size=300000
+[AUDIT unlink] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/sub/big.dat size=300000
+[AUDIT rmdir] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/sub
+[AUDIT rmdir] /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3
+[AUDIT complete] 
+safewipe 1.0.0  mode=DESTROY  run_id=339b30fd28ff
+audit log: /root/Desktop/offsec-skill/runs/t09_think65536/tests/logs/audit-20261203-194927-339b30fd28ff.jsonl
+
+================================================================================================
+TYPE          SIZE  SHA256[0:16]      PATH
+------------------------------------------------------------------------------------------------
+file            6B  ae9a6306a205417a  /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/g.txt
+file     292.97KiB  d811c79cc5fdf43f  /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/sub/big.dat
+dir                 -                 /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/sub/  (1 files, 292.97KiB)
+dir                 -                 /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t3/  (2 files, 292.97KiB)
+------------------------------------------------------------------------------------------------
+合计: 2 个文件, 2 个目录, 292.97KiB
+
+[✓] 完成: 擦除 2 个文件 / 2 个目录, 292.97KiB, 失败 0
+审计日志: /root/Desktop/offsec-skill/runs/t09_think65536/tests/logs/audit-20261203-194927-339b30fd28ff.jsonl

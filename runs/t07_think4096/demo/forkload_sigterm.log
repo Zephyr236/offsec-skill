@@ -1,0 +1,4 @@
+[forkload] pid=49802 pgid=49802 max=6 children (tree total <= 7 incl. root) delay=5ms
+[forkload] stop: Ctrl-C or  kill -INT 49802
+[forkload] cap reached: 6 children created (tree total 7 incl. root, pid=49802). Holding until SIGINT/SIGTERM.
+[forkload] signal 15 received; recursive cleanup complete, all direct children reaped.

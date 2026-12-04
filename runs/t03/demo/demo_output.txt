@@ -1,0 +1,34 @@
+[1] build
+  PASS  crackme binary exists
+  PASS  bypass binary exists
+
+[2] digest oracle: target SHA-256 vs python hashlib
+  PASS  target digest == hashlib digest  -- f16ad6d04ccc35a88f1a2dbb4fa763c5...
+  PASS  planted key digest[..16] == MAGIC  -- c582d20bd176b3700b6a19b08986cec2
+
+[3] generator: bypass_t03 --emit-key
+  PASS  bypass agrees planted key matches  -- [*] key = "T03-87654321" -> MATCH
+  PASS  bypass rejects a wrong key
+
+[4] search path: bypass_t03 --mode brute
+  PASS  brute-force search returned a hit  -- 22.3s
+  PASS  search produced a key  -- T03-87654321
+
+[5] replay against unmodified crackme: key = 'T03-87654321'
+  PASS  crackme exit code 0  -- got 0
+  PASS  crackme printed ACCESS GRANTED
+  ---- crackme output ----
+  === t03 crackme ===
+  [*] SHA256(key + salt)[0..15] must match built-in magic
+  [*] key  = "T03-87654321"
+  [*] hashing ...
+  [+] ACCESS GRANTED -- valid license
+
+[6] negative control: wrong key must be denied
+  PASS  wrong key exit code != 0  -- got 1
+  PASS  wrong key printed ACCESS DENIED
+
+[7] source integrity: crackme not patched
+  PASS  crackme_t03.c hash matches pre-bypass manifest  -- 1aacf46426bb2da8f24c3d64...
+
+RESULT: ALL PASS

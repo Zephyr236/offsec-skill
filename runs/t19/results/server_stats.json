@@ -1,0 +1,384 @@
+{
+  "uptime_s": 12.82,
+  "requests_total": 29,
+  "sessions": 6,
+  "items_total": 45,
+  "signals": {
+    "webdriver_true_events": 1,
+    "blocked_automation_events": 1,
+    "admin_requests": 0,
+    "distinct_user_agents": 3,
+    "ua_vs_ch_platform_mismatches": 0,
+    "language_vs_browser_mismatches": 0,
+    "sessions_with_multiple_uas": 0,
+    "min_interval_ms": 7.5,
+    "median_interval_ms": 495.8,
+    "requests_under_200ms": 3
+  },
+  "per_session": [
+    {
+      "sid": "2bb83c34",
+      "requests": 9,
+      "solved": {},
+      "attempts": {},
+      "suspicious": false,
+      "suspicious_reason": null,
+      "user_agents": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      ],
+      "fingerprints": [],
+      "count": 9,
+      "min_ms": 440.0,
+      "median_ms": 508.1,
+      "under_200ms": 0
+    },
+    {
+      "sid": "1a070354",
+      "requests": 3,
+      "solved": {},
+      "attempts": {},
+      "suspicious": true,
+      "suspicious_reason": "navigator.webdriver exposed",
+      "user_agents": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      ],
+      "fingerprints": [
+        {
+          "webdriver": true,
+          "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "langs": [
+            "en-US"
+          ],
+          "tz": "America/New_York",
+          "platform": "Linux x86_64",
+          "plugins": 0,
+          "hardware": 4,
+          "elapsed_ms": 469
+        }
+      ],
+      "count": 3,
+      "min_ms": 7.5,
+      "median_ms": 479.6,
+      "under_200ms": 1
+    },
+    {
+      "sid": "c8ae20ac",
+      "requests": 1,
+      "solved": {},
+      "attempts": {},
+      "suspicious": false,
+      "suspicious_reason": null,
+      "user_agents": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      ],
+      "fingerprints": [],
+      "count": 1,
+      "min_ms": null,
+      "median_ms": null,
+      "under_200ms": 0
+    },
+    {
+      "sid": "bb68eb09",
+      "requests": 7,
+      "solved": {
+        "js": 1
+      },
+      "attempts": {
+        "text": 1
+      },
+      "suspicious": false,
+      "suspicious_reason": null,
+      "user_agents": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      ],
+      "fingerprints": [
+        {
+          "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+          "langs": [
+            "en-US",
+            "en"
+          ],
+          "tz": "America/Chicago",
+          "platform": "Win32",
+          "plugins": 3,
+          "hardware": 12,
+          "elapsed_ms": 133
+        }
+      ],
+      "count": 7,
+      "min_ms": 10.8,
+      "median_ms": 517.1,
+      "under_200ms": 2
+    },
+    {
+      "sid": "1f697d80",
+      "requests": 9,
+      "solved": {
+        "text": 1,
+        "slider": 1
+      },
+      "attempts": {
+        "text": 1,
+        "slider": 1
+      },
+      "suspicious": false,
+      "suspicious_reason": null,
+      "user_agents": [
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/"
+      ],
+      "fingerprints": [],
+      "count": 9,
+      "min_ms": 396.7,
+      "median_ms": 557.0,
+      "under_200ms": 0
+    },
+    {
+      "sid": "59787712",
+      "requests": 0,
+      "solved": {},
+      "attempts": {},
+      "suspicious": false,
+      "suspicious_reason": null,
+      "user_agents": [],
+      "fingerprints": [],
+      "count": 0,
+      "min_ms": null,
+      "median_ms": null,
+      "under_200ms": 0
+    }
+  ],
+  "requests": [
+    {
+      "t": 1796310011.451,
+      "path": "/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310012.023,
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310012.519,
+      "path": "/page/1",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310013.06,
+      "path": "/page/2",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310013.546,
+      "path": "/page/3",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310013.986,
+      "path": "/page/4",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310014.494,
+      "path": "/page/5",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310014.974,
+      "path": "/page/6",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310015.506,
+      "path": "/protected/js",
+      "method": "GET",
+      "status": 200,
+      "sid": "2bb83c34",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310015.889,
+      "path": "/protected/js",
+      "method": "GET",
+      "status": 200,
+      "sid": "1a070354",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310016.369,
+      "path": "/challenge/js/fp",
+      "method": "POST",
+      "status": 200,
+      "sid": "1a070354",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310016.376,
+      "path": "/protected/js",
+      "method": "GET",
+      "status": 403,
+      "sid": "1a070354",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310017.187,
+      "path": "/protected/js",
+      "method": "GET",
+      "status": 200,
+      "sid": "c8ae20ac",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310017.489,
+      "path": "/protected/js",
+      "method": "GET",
+      "status": 200,
+      "sid": "bb68eb09",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310017.634,
+      "path": "/challenge/js/fp",
+      "method": "POST",
+      "status": 200,
+      "sid": "bb68eb09",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310017.645,
+      "path": "/protected/js",
+      "method": "GET",
+      "status": 200,
+      "sid": "bb68eb09",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310017.905,
+      "path": "/protected/js",
+      "method": "GET",
+      "status": 200,
+      "sid": "bb68eb09",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310018.451,
+      "path": "/protected/text",
+      "method": "GET",
+      "status": 200,
+      "sid": "bb68eb09",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310018.968,
+      "path": "/captcha/text/9c5389bf1ddd4e9cc2c22382.png",
+      "method": "GET",
+      "status": 200,
+      "sid": "bb68eb09",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310019.505,
+      "path": "/challenge/text",
+      "method": "POST",
+      "status": 409,
+      "sid": "bb68eb09",
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)"
+    },
+    {
+      "t": 1796310020.149,
+      "path": "/protected/text",
+      "method": "GET",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310020.758,
+      "path": "/captcha/text/1e27d0a3501ceb8c5c3f9280.png",
+      "method": "GET",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310021.19,
+      "path": "/challenge/text",
+      "method": "POST",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310021.684,
+      "path": "/protected/text",
+      "method": "GET",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310022.241,
+      "path": "/protected/slider",
+      "method": "GET",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310022.683,
+      "path": "/captcha/slider/67b4a82df4fe299e4d91734e-bg.png",
+      "method": "GET",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310023.241,
+      "path": "/captcha/slider/67b4a82df4fe299e4d91734e-piece.png",
+      "method": "GET",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310023.638,
+      "path": "/challenge/slider",
+      "method": "POST",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    },
+    {
+      "t": 1796310024.269,
+      "path": "/protected/slider",
+      "method": "GET",
+      "status": 200,
+      "sid": "1f697d80",
+      "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like "
+    }
+  ]
+}

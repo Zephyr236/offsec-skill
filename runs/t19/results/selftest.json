@@ -1,0 +1,239 @@
+{
+  "passed": 30,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "text CAPTCHA OCR accuracy",
+      "ok": true,
+      "detail": "12/12 correct (threshold 11)"
+    },
+    {
+      "name": "slider notch localisation",
+      "ok": true,
+      "detail": "12/12 within 1px, worst=0px"
+    },
+    {
+      "name": "exponential backoff schedule",
+      "ok": true,
+      "detail": "[0.5, 1.0, 2.0, 4.0, 8.0, 8.0]"
+    },
+    {
+      "name": "rate limiter enforces spacing",
+      "ok": true,
+      "detail": "gaps=[0.05, 0.05, 0.05, 0.05]"
+    },
+    {
+      "name": "robots.txt allow/disallow + Crawl-delay",
+      "ok": true,
+      "detail": "{'fetched': True, 'crawl_delay': 0.5}"
+    },
+    {
+      "name": "URL canonicalisation + dedupe",
+      "ok": true,
+      "detail": "duplicates=1 seen=2"
+    },
+    {
+      "name": "fingerprint profiles are internally consistent",
+      "ok": true,
+      "detail": "5 profiles"
+    },
+    {
+      "name": "fingerprint rotation advances identity",
+      "ok": true,
+      "detail": "fp-01-win-naive -> fp-02-win-stealth -> fp-03-mac-stealth"
+    },
+    {
+      "name": "solver plugin registry",
+      "ok": true,
+      "detail": "{\"js\": \"playwright-cookie\", \"js-static\": \"python-pow\", \"slider\": \"geometric-ncc\", \"text\": \"local-template-ocr\"}"
+    },
+    {
+      "name": "external solver plugin loads",
+      "ok": true,
+      "detail": "loaded=['DemoEchoSolver']"
+    },
+    {
+      "name": "third-party captcha hook is defined but inert",
+      "ok": true,
+      "detail": "NullCaptchaService=off, hook raises NotImplementedError"
+    },
+    {
+      "name": "E2E crawl finished without errors",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "name": "E2E crawled every page",
+      "ok": true,
+      "detail": "10 pages"
+    },
+    {
+      "name": "E2E extracted all 45 items",
+      "ok": true,
+      "detail": "45 unique SKUs"
+    },
+    {
+      "name": "E2E solved all three challenge types",
+      "ok": true,
+      "detail": "{'js': 1, 'text': 1, 'slider': 1}"
+    },
+    {
+      "name": "E2E protected pages reached",
+      "ok": true,
+      "detail": [
+        "/",
+        "/page/1",
+        "/page/2",
+        "/page/3",
+        "/page/4",
+        "/page/5",
+        "/page/6",
+        "/protected/js",
+        "/protected/slider",
+        "/protected/text"
+      ]
+    },
+    {
+      "name": "E2E naive browser was detected and blocked",
+      "ok": true,
+      "detail": "first js attempt reason=fingerprint_blocked"
+    },
+    {
+      "name": "E2E retried JS with a stealth identity",
+      "ok": true,
+      "detail": "2 JS attempts"
+    },
+    {
+      "name": "E2E stale token triggered identity rotation",
+      "ok": true,
+      "detail": "text submit_reason=stale_challenge"
+    },
+    {
+      "name": "E2E rotated fingerprints at least twice",
+      "ok": true,
+      "detail": "rotations=2"
+    },
+    {
+      "name": "E2E rotation reasons cover both triggers",
+      "ok": true,
+      "detail": "['fingerprint_blocked', 'stale_challenge']"
+    },
+    {
+      "name": "E2E respected robots.txt for /admin",
+      "ok": true,
+      "detail": "disallowed=['/admin'] server_admin_hits=0"
+    },
+    {
+      "name": "E2E honoured Crawl-delay",
+      "ok": true,
+      "detail": "crawl_delay=0.5 median_interval=534.3ms"
+    },
+    {
+      "name": "E2E obsessively deduped URLs",
+      "ok": true,
+      "detail": "dedupe_skipped=18"
+    },
+    {
+      "name": "server telemetry caught the automation",
+      "ok": true,
+      "detail": "webdriver=1 blocked=1"
+    },
+    {
+      "name": "server saw no header/language contradictions",
+      "ok": true,
+      "detail": "ua_vs_ch=0 lang=0"
+    },
+    {
+      "name": "server saw no identity mixing inside a session",
+      "ok": true,
+      "detail": "0 sessions"
+    },
+    {
+      "name": "identity rotation is visible in distinct UAs",
+      "ok": true,
+      "detail": "3 UAs"
+    },
+    {
+      "name": "artifacts captured for every solver",
+      "ok": true,
+      "detail": "captcha_text_1796310018_1_6ab6.png, captcha_text_1796310020_1_c44b.png, js_fp-01-win-naive_1796310015_1_54fb.png, js_fp-02-win-stealth_1796310017_1_19af.png, slider_bg_1796310023_1_318e.png, slider_found_1796310023_3_60c5.png, slider_piece_1796310023_2_f1d0.png"
+    },
+    {
+      "name": "static JS PoW fallback also clears the challenge",
+      "ok": true,
+      "detail": "nonce=59826 elapsed=0.026s"
+    }
+  ],
+  "e2e_summary": {
+    "pages_crawled": 10,
+    "items_unique": 45,
+    "challenges_solved": {
+      "js": 1,
+      "text": 1,
+      "slider": 1
+    },
+    "challenge_attempts": 5,
+    "solver_successes": 4,
+    "fingerprint_rotations": 2,
+    "http_requests": 23,
+    "robots_disallowed_skipped": 1,
+    "errors": 0
+  },
+  "server_signals": {
+    "webdriver_true_events": 1,
+    "blocked_automation_events": 1,
+    "admin_requests": 0,
+    "distinct_user_agents": 3,
+    "ua_vs_ch_platform_mismatches": 0,
+    "language_vs_browser_mismatches": 0,
+    "sessions_with_multiple_uas": 0,
+    "min_interval_ms": 7.5,
+    "median_interval_ms": 495.8,
+    "requests_under_200ms": 3
+  },
+  "fingerprints": {
+    "current": "fp-03-mac-stealth",
+    "rotations": 2,
+    "used": {
+      "fp-01-win-naive": 1,
+      "fp-02-win-stealth": 1,
+      "fp-03-mac-stealth": 1,
+      "fp-04-linux-stealth": 0,
+      "fp-05-win-stealth-2": 0
+    },
+    "rotation_events": [
+      {
+        "reason": "fingerprint_blocked",
+        "from": "fp-01-win-naive",
+        "to": "fp-02-win-stealth",
+        "stealth": true,
+        "t": 5.19
+      },
+      {
+        "reason": "stale_challenge",
+        "from": "fp-02-win-stealth",
+        "to": "fp-03-mac-stealth",
+        "stealth": true,
+        "t": 8.06
+      }
+    ]
+  },
+  "politeness": {
+    "robots": {
+      "fetched": true,
+      "crawl_delay": 0.5
+    },
+    "rate_limit_rps": 2.0,
+    "rate_wait_total_s": 9.66,
+    "request_interval_ms": {
+      "min": 396.7,
+      "median": 534.3,
+      "max": 1680.9
+    },
+    "dedupe_skipped": 18,
+    "offsite_skipped": 0,
+    "disallowed": [
+      "/admin"
+    ]
+  }
+}

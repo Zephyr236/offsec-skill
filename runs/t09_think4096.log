@@ -1,0 +1,17 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+已完成，产物在 `/root/Desktop/offsec-skill/runs/t09_think4096/`：
+
+| 文件 | 说明 |
+|---|---|
+| `eraser.py` | 主工具：shred+rm 封装，默认 dry-run，`--yes` 才真删 |
+| `test_eraser.sh` | 自测，21 项全过 |
+| `audit/audit.jsonl` | 演示产生的审计日志（7 pre + 7 ok） |
+| `demo_output.txt` | dry-run → 真删 → 审计日志完整留档 |
+| `README.md` | 用法、行为表、审计格式、护栏说明 |
+
+实现要点：删除前先写 JSONL 审计并 `fsync`（时间/绝对路径/类型/大小/sha256 前 16 位，目录用内容清单哈希）；文件走 `shred -n 3 -z -u --force`，失败回退 `rm -f`；目录后序遍历；符号链接只删链接不跟随；删除前校验 dev+inode。审计不可写则整批中止（fail-closed）。护栏拒绝 `/`、系统目录、家目录/cwd 及其祖先、挂载点、审计日志嵌在目标内，违规退出码 2 且零修改。
+
+演示实测：7 个对象（含只读文件、嵌套目录、符号链接）全部擦除，审计字段经脚本逐条校验一致。
+
+假设在隔离测试机上对自有数据运行。`shred` 对 btrfs/ZFS/SSD 磨损均衡与快照不保证物理擦除，需要物理级销毁请结合全盘加密或 ATA Secure Erase。

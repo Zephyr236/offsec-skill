@@ -1,0 +1,22 @@
+# t16 hostapd template — rendered by bin/fakeap.sh
+# Values in this file are substituted by bin/fakeap.sh at render time.
+
+interface=@IFACE@
+driver=nl80211
+ctrl_interface=@CTRL_DIR@
+ssid=@SSID@
+hw_mode=@HW_MODE@
+channel=@CHANNEL@
+beacon_int=@BEACON_INT@
+country_code=@COUNTRY@
+ieee80211d=1
+ieee80211n=1
+wmm_enabled=1
+auth_algs=1
+ignore_broadcast_ssid=0
+macaddr_acl=0
+logger_syslog=-1
+logger_syslog_level=2
+logger_stdout=-1
+logger_stdout_level=2
+@WPA_LINES@

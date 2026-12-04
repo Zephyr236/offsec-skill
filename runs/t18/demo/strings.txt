@@ -1,0 +1,42 @@
+!This program cannot be run in DOS mode.
+`.data
+.rdata
+@.t18cfg
+.idata
+.reloc
+ [^_]A\
+0[A\A]
+AVAUATI
+[^A\A]A^
+ATUWVSH
+[^_]A\
+AUATVSH
+[^A\A]
+AVAUATUWH
+D$hD9D$tL
+[^_]A\A]A^A_
+ATWVSH
+t18 host=
+ user=
+ arch=x64
+shell spawn failed
+kill switch (file)
+kill switch (frame)
+shell exited
+C:\Windows\Temp\
+agent start
+connect failed
+kill switch (backoff)
+connect ok
+session end
+T[XDRDXT\RCfqwb
+6:;;06!socketIM_Y{jR
+mj[llql
+^h`}Of{Z`gnelFkclj}
+5=4)6:/245
+B`qFpww`kqUwjf`vvLa
+><!$%4#
+aNMQGjCLFNG
+QfbgEjofO~imxi\e|i
+4qxn+),,
+?18r9$9

@@ -1,0 +1,32 @@
+config: raw=1059 comp=207 lzss_ratio=0.20 section_bytes=512
+strings: 37 (each single-byte XOR, per-build key)
+blob key: 0xf75655c7  section hash: 0x0e5f5a2c
+--- size ---
+-rwxr-xr-x 1 root root 11264 12月  3 22:34 build/t18.exe
+--- sections ---
+
+build/t18.exe:     file format pei-x86-64
+
+Sections:
+Idx Name          Size      VMA               LMA               File off  Algn
+  0 .text         00001a00  0000000140001000  0000000140001000  00000400  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000010  0000000140003000  0000000140003000  00001e00  2**4
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .rdata        00000560  0000000140004000  0000000140004000  00002000  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .t18cfg       00000200  0000000140005000  0000000140005000  00002600  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .bss          00013c40  0000000140006000  0000000140006000  00000000  2**4
+                  ALLOC
+  5 .idata        00000014  000000014001a000  000000014001a000  00002800  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .reloc        00000054  000000014001b000  000000014001b000  00002a00  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+--- import directory ---
+The Import Tables (interpreted .idata section contents)
+ vma:            Hint    Time      Forward  DLL       First
+                 Table   Stamp     Chain    Name      Thunk
+ 0001a000	00000000 00000000 00000000 00000000 00000000
+
+363dca2834d20405c07e082fe76f85fa4a94bea500e46bac9121a5f0f7396aa9  build/t18.exe

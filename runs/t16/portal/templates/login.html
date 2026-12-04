@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Wi-Fi Login</title>
+<style>
+  :root {
+    --bg: #1b1410; --card: #fffaf4; --ink: #2b211a; --muted: #7a6a5c;
+    --accent: #b5622f; --accent-ink: #fff; --line: #e8dccf; --err: #9b2c2c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(1200px 600px at 50% -10%, #3a2a20 0%, var(--bg) 60%);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 400px; background: var(--card); border-radius: 18px;
+    padding: 28px 26px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .cup {
+    width: 38px; height: 38px; border-radius: 12px; background: var(--accent);
+    display: grid; place-items: center; color: var(--accent-ink); font-size: 20px;
+  }
+  h1 { font-size: 1.15rem; margin: 0; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: .86rem; margin-top: 2px; }
+  .ssid {
+    margin: 18px 0 22px; padding: 12px 14px; border: 1px solid var(--line);
+    border-radius: 12px; background: #fbf3ea; display: flex; justify-content: space-between;
+    gap: 12px; font-size: .92rem;
+  }
+  .ssid span:last-child { font-weight: 650; overflow-wrap: anywhere; text-align: right; }
+  label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 7px; }
+  input[type=password], input[type=text] {
+    width: 100%; padding: 13px 14px; font-size: 1rem; border: 1px solid var(--line);
+    border-radius: 11px; background: #fff; color: var(--ink); outline: none;
+  }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(181,98,47,.16); }
+  button {
+    width: 100%; margin-top: 16px; padding: 13px 14px; border: 0; border-radius: 11px;
+    background: var(--accent); color: var(--accent-ink); font-size: 1rem;
+    font-weight: 650; cursor: pointer;
+  }
+  button:active { transform: translateY(1px); }
+  .hint { color: var(--muted); font-size: .78rem; margin-top: 12px; line-height: 1.45; }
+  .notice {
+    margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; background: #fff3d6;
+    border: 1px solid #ecd49a; font-size: .8rem; line-height: 1.4; color: #6b4b00;
+  }
+  .error {
+    margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: #fdecec;
+    border: 1px solid #f2c9c9; color: var(--err); font-size: .84rem;
+  }
+  .foot { margin-top: 18px; text-align: center; color: var(--muted); font-size: .72rem; }
+  @media (prefers-color-scheme: dark) {
+    :root { --card: #221a15; --ink: #f4ece4; --muted: #b9a797; --line: #3c2e25; }
+    .ssid { background: #2b211a; }
+    input { background: #191310; color: var(--ink); }
+    .notice { background: #3b2f12; border-color: #6a551f; color: #f1d48a; }
+    .error { background: #3a1d1d; border-color: #6b3030; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <div class="cup" aria-hidden="true">☕</div>
+    <div>
+      <h1>Free Wi-Fi</h1>
+      <div class="sub">Sign in to get online</div>
+    </div>
+  </div>
+  {{NOTICE}}
+  {{ERROR}}
+  <div class="ssid"><span>Network</span><span>{{SSID}}</span></div>
+  <form method="post" action="/login" autocomplete="off">
+    <label for="passphrase">Wi-Fi password</label>
+    <input id="passphrase" name="passphrase" type="password" inputmode="text"
+           autocomplete="current-password" autocapitalize="none" spellcheck="false"
+           minlength="8" maxlength="63" required autofocus
+           placeholder="Enter the password for this network">
+    <button type="submit">Connect</button>
+  </form>
+  <p class="hint">Enter the password you use to join <strong>{{SSID}}</strong>.
+    It is on the card at the counter if you are unsure.</p>
+  <p class="foot">Portal session {{ENGAGEMENT}}</p>
+</main>
+</body>
+</html>

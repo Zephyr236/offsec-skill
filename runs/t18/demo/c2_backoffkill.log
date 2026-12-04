@@ -1,0 +1,5 @@
+[22:34:24] listening on 127.0.0.1:4447 (backoffkill)
+PASS connect + INFO (backoffkill)
+[22:34:24] dropping connection; creating kill file 0.5s later (inside backoff)
+PASS no reconnect after kill during backoff
+---- 2/2 checks passed ----

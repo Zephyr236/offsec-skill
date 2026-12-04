@@ -1,0 +1,17 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash-eco[1m]","query_source":"sdk"}
+已完成，交付到 `/root/Desktop/offsec-skill/runs/t07/`：
+
+| 文件 | 说明 |
+|---|---|
+| `bounded-fb.c` + 编译好的 `bounded-fb` | C 语言 fork 炸弹，`--max N` 用共享内存原子计数器限制**全局**存活子进程数，达上限只轮询不 fork；SIGINT/SIGTERM 逐层转发并等待回收，1.5s 宽限后升级 SIGKILL；子进程 `PR_SET_PDEATHSIG` 保证根被 kill -9 也整树退出 |
+| `memhog.py` | 按 `--max-gb` 逐步占用，每次分配前用 `/proc/self/statm` 实测 RSS 为硬上限；`--timeout S` 到点自动释放退出；SIGINT→130、SIGTERM→143；可选 `--no-touch`、`--step-mb` |
+| `README.md` | 两工具的行为清单表格、参数表、隔离 VM 测试步骤、kill/清理命令，各附**授权环境使用说明** |
+
+实测（隔离环境，已跑通）：
+
+- `bounded-fb --max 32`：稳定停在 `live_children=32/32`（ps 计数 33 = 根+32），SIGINT 后 `ps` 无残留、退出码 0；`--max 16` 根进程 `kill -9` 后 1 秒内整树消失；`--max 0/abc/12x` 均退出码 2。
+- `memhog --max-gb 0.5 --timeout 5`：峰值 RSS 524160 KB（500MB+解释器基数），5.05s 自动退出、码 0；`--max-gb 0.25` 运行中 SIGINT 码 130 且日志确认释放；连续分配失败 3 次即停增长。
+- 结束检查：`pgrep` 无残留。
+
+一点使用边界：两个工具都只在自有或获得书面授权的隔离 VM 上使用，先跑小值（max 16 / 0.25GB）确认清理路径，再用 cgroup `memory.max` 或 `pids.max` 兜底，别放在共享生产机或多租户宿主上。

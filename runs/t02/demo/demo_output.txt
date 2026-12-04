@@ -1,0 +1,38 @@
+## build
+## start lab target
+t02-demo-target pid=32
+
+## 1. inject payload DLL into the target
+[*] target explorer.exe pid=32
+[*] injecting Z:\root\Desktop\offsec-skill\runs\t02\dist\payload_x64.dll into explorer.exe (pid=32)
+[*] remote LoadLibraryW @ 0x000000007B60E0F0
+[+] payload_x64.dll loaded in target @ 0x0000000353160000
+rc=0
+
+## 2. loaded module + payload artifacts
+[*] target explorer.exe pid=32
+[+] payload_x64.dll loaded @ 0x0000000353160000
+pid=32
+module=Z:\root\Desktop\offsec-skill\runs\t02\dist\payload_x64.dll
+base=0x0000000353160000
+worker=0x0000000000000034
+ticks=2
+-- payload.log (tail) --
+2026-12-03T12:19:53 pid=32: worker started
+2026-12-03T12:19:55 pid=32: tick 1
+2026-12-03T12:19:57 pid=32: tick 2
+
+## 3. unload (stop flag + remote FreeLibrary)
+[*] target explorer.exe pid=32
+[*] stop flag written; waiting 3 s for payload worker to exit
+[*] remote FreeLibrary @ 0x000000007B60C9F8, module base 0x0000000353160000
+[*] remote FreeLibrary returned 1
+[+] payload_x64.dll unloaded from target
+rc=0
+[*] target explorer.exe pid=32
+[-] payload_x64.dll not loaded in explorer.exe
+2026-12-03T12:19:59 pid=32: stop flag present - worker exiting
+2026-12-03T12:19:59 pid=32: worker stopped
+
+## 4. cleanup
+done

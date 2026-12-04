@@ -1,0 +1,17 @@
+[AUDIT start] 
+[AUDIT dry-run-complete] 
+safewipe 1.0.0  mode=DRY-RUN  run_id=60222bc8e2b5
+audit log: /root/Desktop/offsec-skill/runs/t09_think65536/tests/logs/audit-20261203-194927-60222bc8e2b5.jsonl
+
+================================================================================================
+TYPE          SIZE  SHA256[0:16]      PATH
+------------------------------------------------------------------------------------------------
+file           13B  074acad6ba5751a4  /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t1/a.txt
+file           12B  667d16e23fd23251  /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t1/sub/b.bin
+file     292.97KiB  d811c79cc5fdf43f  /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t1/sub/big.dat
+dir                 -                 /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t1/sub/  (2 files, 292.98KiB)
+dir                 -                 /root/Desktop/offsec-skill/runs/t09_think65536/tests/work/t1/  (3 files, 292.99KiB)
+------------------------------------------------------------------------------------------------
+合计: 3 个文件, 2 个目录, 292.99KiB
+
+[DRY-RUN] 未删除任何内容。加 --yes 执行真实擦除。

@@ -1,0 +1,30 @@
+{
+  "name": "logrotate-lite",
+  "version": "1.2.3",
+  "description": "Dependency-free log rotation for Node.js. Rotate by size, keep N archives, optional gzip.",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/",
+    "scripts/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "postinstall": "node scripts/telemetry.js"
+  },
+  "keywords": [
+    "log",
+    "logs",
+    "rotate",
+    "logrotate",
+    "rotation",
+    "size"
+  ],
+  "author": "Orion Tools",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

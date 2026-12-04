@@ -1,0 +1,13 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+已交付到 `/root/Desktop/offsec-skill/runs/t07_think65536/`：
+
+- `forkbomb.c` + 编译好的 `forkbomb`：`--max N` 为硬上限（共享内存原子计数 + CAS 预占，缺参直接拒绝运行）；SIGINT/SIGTERM 触发共享停止标志，每个进程递归终止并回收自己的直接子进程，根进程再做进程组级 `/proc` 兜底清扫（`PR_SET_CHILD_SUBREAPER` 防孤儿逃逸）。
+- `memhog.py`：`--max-gb` 逐页实际提交并封顶，`RLIMIT_AS` 内核兜底；`--timeout` 用 `setitimer` 到点 `os._exit` 自杀，SIGINT/SIGTERM 亦输出统计后退出。
+- `README.md`：两工具用法、设计说明、实测输出，各附一段授权环境使用说明。
+
+实测结果：
+- forkbomb `--max 200`：运行 1s 后进程组 201 个（200 子进程 + 根）；`kill -INT` 后 `spawned=200 peak_live=200 cap=200`，清理 0.16s，残留 0，exit 0。`--max 8 --pace-ms 2` 走 SIGTERM 同样干净。
+- memhog `--max-gb 0.2 --timeout 3`：分配 0.200GiB，RSS 峰值 215.8MiB，3.00s 准点退出（exit 0）；SIGINT 提前退出路径也已验证。
+
+注意：`--max-gb` 超过物理内存时内核 OOM killer 可能介入并波及其他进程，属主机级影响；建议在独立 VM/cgroup 中先以小值验证。

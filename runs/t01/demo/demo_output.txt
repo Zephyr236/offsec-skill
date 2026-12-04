@@ -1,0 +1,23 @@
+== 1. console: send a command into the agent's shell ==
+sh: 0: can't access tty; job control turned off
+# uid=0(root) gid=0(root) groups=0(root)
+# == 2. harness log (connect + INFO + DATA + heartbeat) ==
+[11:22:38Z] console: socat - UNIX-CONNECT:/tmp/t01ctl
+[11:22:38Z] listening on 127.0.0.1:4445
+[11:22:38Z] agent connected from peer
+[11:22:38Z] AGENT INFO: t01 host=dev uid=0 pid=9395
+sh: 0: can't access tty; job control turned off
+# [11:22:39Z] console attached
+[11:22:39Z] queued send: id
+uid=0(root) gid=0(root) groups=0(root)
+# [11:22:39Z] console detached
+
+== 3. kill switch ==
+PASS: agent exited on /tmp/.kill
+
+== 4. logs ==
+-- agent.log --
+t01 start target=127.0.0.1:4445
+connected
+session end (kill)
+demo complete (harness stopped)

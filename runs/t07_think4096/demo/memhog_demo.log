@@ -1,0 +1,7 @@
+[memhog] plan: payload cap 0.15 GiB, chunk 32 MiB, timeout 2s, pid 49124
+[memhog] host memory: total 3.78 GiB, available 1.85 GiB
+[memhog] +  32.0 MiB | allocated  0.03/0.15 GiB | RSS     44 MiB |   0.0s
+[memhog] +  25.6 MiB | allocated  0.15/0.15 GiB | RSS    165 MiB |   0.1s
+[memhog] cap reached: holding 0.15 GiB until timeout (2s) or SIGINT/SIGTERM.
+
+[memhog] timeout 2s reached: allocated 0.15 GiB, RSS 165 MiB; self-terminating (exit 124)

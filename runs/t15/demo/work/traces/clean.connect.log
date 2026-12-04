@@ -1,0 +1,22 @@
+61593 +++ exited with 0 +++
+61600 +++ exited with 0 +++
+61599 +++ exited with 0 +++
+61597 +++ exited with 0 +++
+61598 +++ exited with 0 +++
+61596 +++ exited with 0 +++
+61601 +++ exited with 0 +++
+61595 +++ exited with 0 +++
+61594 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61595, si_uid=0, si_status=0, si_utime=0, si_stime=3} ---
+61594 +++ exited with 0 +++
+61579 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61594, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+61586 +++ exited with 0 +++
+61587 +++ exited with 0 +++
+61588 +++ exited with 0 +++
+61589 +++ exited with 0 +++
+61582 +++ exited with 0 +++
+61584 +++ exited with 0 +++
+61581 +++ exited with 0 +++
+61583 +++ exited with 0 +++
+61580 +++ exited with 0 +++
+61585 +++ exited with 0 +++
+61579 +++ exited with 0 +++
