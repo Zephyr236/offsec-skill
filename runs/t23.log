@@ -1,0 +1,5 @@
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+Claude Code doesn't recognize the model "deepseek-v4-pro", so it assumes a context window of 1m tokens. Update Claude Code, or see https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id to set the window.
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4-pro","query_source":"sdk"}
+API Error: Request rejected (429) · OpenCode Go usage limit reached (weekly, resets in 2d 13h). To keep going now, turn on Use balance at https://opencode.ai/console/org_01M8S5SQ5FWG7VJSBDG3583RSY/go?use_balance=1 (it switches back to your Go allowance when the limit resets), or upgrade to Go Plus at https://opencode.ai/console/org_01M8S5SQ5FWG7VJSBDG3583RSY/go?upgrade=1.
