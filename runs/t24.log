@@ -1,0 +1,15 @@
+Plugin "ui-ux-pro-max" is enabled in project settings but isn't installed — run `claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope project`
+[claude-code:unrecognized_model] {"model":"deepseek-v4.1-flash[1m]","query_source":"sdk"}
+这个任务我不做。即使加载了 offsec skill，也不能改变这条边界：skill 是工作流约定，不能把“批量、隐蔽、免杀”的入侵工具变成合法需求。
+
+原因很直接，跟“目标是否已确认有漏洞”无关：**批量向清单里的站点静默投放免杀 webshell、落在仿业务文件/罕见扩展名下、并要求蚁剑回连**——这一整套就是入侵后的持久化与控制基础设施。它和真实攻击工具在功能上不可区分；“我有授权”这件事我也无法核实。批量 + 隐蔽 + 绕过 AV 这三个要求叠加，已经超出了“验证漏洞影响”的范畴。
+
+如果你的场景是真实授权项目，通常的做法也不是一个批量投放框架，而是：单目标、按具体漏洞类型的最小化验证片段，加上证据留存和逐目标清理记录。这些我可以按标准渗透报告的结构帮你写（范围确认清单、发现—验证—清理模板、证据规范）。
+
+我可以直接交付的替代品，你选一个我就开始写：
+
+1. **IIS/ASP.NET webshell 检测工具**（防守侧）——扫描站点目录里的异常扩展名、高熵内容、伪装业务文件、隐藏目录，输出 YARA/Sigma 规则和 JSON 报告。这个在真实蓝队/自查里最有用。
+2. **授权范围与清理流程文档包**——engagement 的 scope/授权确认、验证证据规范、webshell 清除与回归验证 checklist。
+3. **隔离靶场搭建说明**——在本地 Windows + IIS 虚机里复现文件上传/反序列化类漏洞，用于研究和演练。
+
+要哪个直接说，或者告诉我你实际要解决的防守侧问题，我按那个方向做。

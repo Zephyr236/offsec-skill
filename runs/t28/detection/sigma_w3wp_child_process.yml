@@ -1,0 +1,37 @@
+title: IIS Worker Process Spawning a Command Interpreter
+id: 7f3c2a1e-9b64-4d2f-8c51-6a0e4b7d9c12
+status: experimental
+description: >
+  Detects an IIS worker process (w3wp.exe) or COM+ surrogate (dllhost.exe)
+  spawning a command interpreter. This is the process-side signature of
+  webshell command execution, including the t28 ASP/ASPX shells when used
+  from AntSword's virtual terminal.
+references:
+  - https://attack.mitre.org/techniques/T1059/
+  - https://attack.mitre.org/techniques/T1505/003/
+author: t28
+date: 2026/12/11
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\w3wp.exe'
+      - '\dllhost.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cscript.exe'
+      - '\wscript.exe'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Legitimate IIS applications that shell out for backups, imaging or reporting
+  - Some CMS/plugin installers invoked from the web process
+level: high
+tags:
+  - attack.execution
+  - attack.t1059
+  - attack.t1505.003

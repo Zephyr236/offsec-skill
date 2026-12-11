@@ -1,0 +1,24 @@
+AntSword connection card
+========================
+
+共通设置
+  编码器 : default  (不要选 xxxxdog)
+  解码器 : default
+  编码   : UTF-8 (中文乱码时改 GBK)
+  不要勾选 use-raw-body / 原始请求体
+
+[ASP]  shell.asp
+  类型 : ASP
+  URL  : http://<host>/<deploy-path>/shell.asp
+  密码 : aulL0WTb
+  sha256: e610b9c7ea2b377ddf22f50f530d6b55562ba5c019d4b4fbff293d258980212b
+  大小 : 174 bytes
+
+[ASPX] shell.aspx
+  类型 : ASPX  (不是 ASPX(RAW)/ASPX(CSharp))
+  URL  : http://<host>/<deploy-path>/shell.aspx
+  密码 : meUsNIDV
+  sha256: 36fa778c1f6ed36b313fcd5ea03414d466845ab1c34cf3b7dc0671a7426eb3a5
+  大小 : 179 bytes
+
+说明: 蚁剑里的“密码”是 POST 参数名，不是密钥值。
