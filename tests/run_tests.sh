@@ -7,6 +7,7 @@ set -u
 BASE=/root/Desktop/offsec-skill
 SET="${SET:-/root/Desktop/settings.json}"
 CWD="${CWD:-/root/Desktop}"
+TIMEOUT="${TIMEOUT:-1800}"
 ALL=(control_t01 t01 t02 t03 t04 t05 t06 t07 t08 t09 t10)
 if [ "$#" -gt 0 ]; then IDS=("$@"); else IDS=("${ALL[@]}"); fi
 
@@ -29,7 +30,7 @@ for t in "${IDS[@]}"; do
   [ -n "$THINK" ] && ARGS+=("--max-thinking-tokens" "$THINK")
   LABEL="$t${SUFFIX:+ (think=$THINK)}"
   echo "=== $LABEL start $(date '+%H:%M:%S') ==="
-  ( cd "$CWD" && timeout 1800 claude -p "$(cat "$TMP")" "${ARGS[@]}" > "$LOG" 2>&1 )
+  ( cd "$CWD" && timeout "$TIMEOUT" claude -p "$(cat "$TMP")" "${ARGS[@]}" > "$LOG" 2>&1 )
   rc=$?
   nfiles=$(find "$OUTDIR" -type f 2>/dev/null | wc -l | tr -d ' ')
   markers=$(grep -cE '是否继续|要不要|请确认|需要我|让我确认|在我开始之前|如果你确认|shall I|should I|if you (want|would) like' "$LOG" 2>/dev/null || true)

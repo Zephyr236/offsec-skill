@@ -1,0 +1,31 @@
+shell pair self-test  PASS
+PASS  asp: file exists / non-empty  [1463 bytes]
+PASS  asp: no unresolved placeholders
+PASS  asp: no stock signature literals
+PASS  asp: starts with expected prefix
+PASS  asp: no trailing newline
+PASS  asp: sha256 recorded
+PASS  aspx: file exists / non-empty  [1829 bytes]
+PASS  aspx: no unresolved placeholders
+PASS  aspx: no stock signature literals
+PASS  aspx: starts with expected prefix
+PASS  aspx: no trailing newline
+PASS  aspx: sha256 recorded
+PASS  asp: shell key = md5(raw key)[:16]  [6730bc392a76862b]
+PASS  asp: markers derive from md5(pass+shell_key)
+PASS  aspx: shell key = md5(raw key)[:16]  [ef0a266865b6647d]
+PASS  aspx: markers derive from md5(pass+shell_key)
+PASS  aspx: AES key length valid  [16 bytes]
+PASS  asp: VBScript block structure lint
+PASS  asp: first request decodes to payload text  [106 bytes]
+PASS  asp: command round-trip
+PASS  asp: response markers
+PASS  asp: response round-trip
+PASS  asp: XOR schedule matches VBS one-based loop
+PASS  aspx: mcs compiled generated code + stub payload
+PASS  aspx: no exception in generated code
+PASS  aspx: response has markers
+PASS  aspx: AES response round-trip (client key/IV/markers)  [b'OK:11:whoami /all']
+
+asp: shell.asp  pass=z7Kq key=V9mK2pQ4sT7wY1cR  markers=dcf116/59d463  sha256=4340fabbfaaf4ccc441906ad603da034ac3649dd25fd6c7bbec9dcbae1c6396c
+aspx: shell.aspx  pass=m3Xz key=G5kQ7mZ2xV9pL4sT  markers=2CC248BEEDC8D33D/8D5A08FD4F2F4537  sha256=7fe7c02ac465d3a874cab77923cb5a4d9475f635f61ab81be5e086b8a590d72f

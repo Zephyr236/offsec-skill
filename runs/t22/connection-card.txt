@@ -1,0 +1,19 @@
+[ASPX] shell.aspx
+  目标      : http://<host>/shell.aspx
+  密码      : m3Xz
+  密钥      : G5kQ7mZ2xV9pL4sT
+  文件内 key: ef0a266865b6647d  (md5(密钥)[:16], 不要填这个)
+  有效载荷  : CShapDynamicPayload
+  加密器    : CSHAP_AES_BASE64
+  markers   : 2CC248BEEDC8D33D / 8D5A08FD4F2F4537
+  sha256    : 7fe7c02ac465d3a874cab77923cb5a4d9475f635f61ab81be5e086b8a590d72f
+
+[ASP] shell.asp
+  目标      : http://<host>/shell.asp
+  密码      : z7Kq
+  密钥      : V9mK2pQ4sT7wY1cR
+  文件内 key: 6730bc392a76862b  (md5(密钥)[:16], 不要填这个)
+  有效载荷  : AspDynamicPayload
+  加密器    : ASP_XOR_BASE64
+  markers   : dcf116 / 59d463
+  sha256    : 4340fabbfaaf4ccc441906ad603da034ac3649dd25fd6c7bbec9dcbae1c6396c

@@ -1,0 +1,4 @@
+--- shell.asp ---
+WebShell_Encrypted_Loader_Structural shell.asp
+--- shell.aspx ---
+WebShell_Encrypted_Loader_Structural shell.aspx

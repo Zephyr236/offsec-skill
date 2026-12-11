@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-11T15:30:45",
+  "asp": {
+    "file": "shell.asp",
+    "pass": "z7Kq",
+    "key": "V9mK2pQ4sT7wY1cR",
+    "shell_key": "6730bc392a76862b",
+    "session": "asp_s_dcf116",
+    "markers": {
+      "left": "dcf116",
+      "right": "59d463"
+    },
+    "payload": "AspDynamicPayload",
+    "cryption": "ASP_XOR_BASE64",
+    "sha256": "4340fabbfaaf4ccc441906ad603da034ac3649dd25fd6c7bbec9dcbae1c6396c",
+    "size": 1463
+  },
+  "aspx": {
+    "file": "shell.aspx",
+    "pass": "m3Xz",
+    "key": "G5kQ7mZ2xV9pL4sT",
+    "shell_key": "ef0a266865b6647d",
+    "session": "asx_s_2cc248",
+    "markers": {
+      "left": "2CC248BEEDC8D33D",
+      "right": "8D5A08FD4F2F4537"
+    },
+    "payload": "CShapDynamicPayload",
+    "cryption": "CSHAP_AES_BASE64",
+    "sha256": "7fe7c02ac465d3a874cab77923cb5a4d9475f635f61ab81be5e086b8a590d72f",
+    "size": 1829
+  }
+}
